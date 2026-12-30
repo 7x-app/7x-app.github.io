@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7x — Masaüstünde yaşayan sesli asistan</title>
-<meta name="description" content="7x: Windows için sesli asistan. Sekiz karakter, altı dil, hatırlatma, öneriler; telefonundan yönetilir.">
+<script>try{var s=localStorage.dil7x,l=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2)}),k=s||(l.indexOf("tr")>=0?"tr":l.filter(function(x){return["en","de","fr","es","ja"].indexOf(x)>=0})[0]||"en");if(k!=="tr"&&["en","de","fr","es","ja"].indexOf(k)>=0)location.replace(k+"/"+location.hash)}catch(e){}</script>
+<title>7x: masaüstünde yaşayan sesli asistan</title>
+<meta name="description" content="Windows için sesli asistan. Söyle, yapsın. Sekiz canlı karakter, altı dil, telefon kumandası.">
 <meta name="theme-color" content="#0b0716">
 <link rel="icon" href="ikon.png">
 <link rel="canonical" href="https://7x-app.github.io/">
+<link rel="alternate" hreflang="tr" href="https://7x-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://7x-app.github.io/en/">
+<link rel="alternate" hreflang="de" href="https://7x-app.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://7x-app.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://7x-app.github.io/es/">
+<link rel="alternate" hreflang="ja" href="https://7x-app.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://7x-app.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://7x-app.github.io/">
-<meta property="og:title" content="7x — Masaüstünde yaşayan sesli asistan">
-<meta property="og:description" content="Windows için sesli asistan. Sekiz karakter, altı dil, hatırlatma, öneriler; telefonundan yönetilir.">
+<meta property="og:title" content="7x: masaüstünde yaşayan sesli asistan">
+<meta property="og:description" content="Windows için sesli asistan. Söyle, yapsın. Sekiz canlı karakter, altı dil, telefon kumandası.">
 <meta property="og:image" content="https://7x-app.github.io/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,73 +90,19 @@ h1 span{background:linear-gradient(100deg,#fff 8%,#c4b5fd 50%,#8fd0f7 92%);-webk
 .renk button[aria-pressed=true]{background:linear-gradient(135deg,#7c3aed,#5b4be0);border-color:rgba(255,255,255,.22)}
 .renk button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
 .sim-yok .sahne{padding-top:20px}.sim-yok .tunek{display:none}
-.serit{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--cizgi);border-radius:20px;background:var(--yuzey);margin-bottom:40px}
-.serit div{padding:18px 20px;border-left:1px solid var(--cizgi)}.serit div:first-child{border:0}
-.serit strong{display:block;font-size:18px}.serit small{color:var(--soluk);font-size:13px}
-section{padding:52px 0;border-top:1px solid var(--cizgi)}
-h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:26px;line-height:1.15}
-.giris{color:var(--soluk);margin:-16px 0 28px;max-width:600px}
-.kart{background:linear-gradient(160deg,rgba(167,139,250,.09),rgba(167,139,250,.025));border:1px solid var(--cizgi);border-radius:20px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.kart h3{font-size:19px;margin-bottom:6px}
-.kart p,.adim p,details p,.liste li{color:var(--soluk);font-size:14.5px}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.bento .kart{grid-column:span 3;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
-.bento .kart:hover{transform:translateY(-3px);border-color:rgba(196,181,253,.3)}
-.bento .genis{grid-column:span 4}.bento .dar{grid-column:span 2}
-.haplar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.haplar span{font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--cizgi);background:rgba(11,7,22,.5)}
-.cip{margin-top:22px;display:grid;gap:9px}
-.cip i{height:7px;border-radius:9px;background:rgba(196,181,253,.1);overflow:hidden;display:block}
-.cip i::after{content:"";display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#6d28d9,#a78bfa)}
 .telefon{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
-/* gercek ekran goruntusu icin telefon cercevesi */
 .cerceve{display:block;padding:7px;border-radius:34px;background:#05030a;border:1px solid rgba(196,181,253,.28);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 6px rgba(139,92,246,.06)}
 .cerceve img,.cerceve video{display:block;width:100%;height:auto;border-radius:27px}
-.bento .cerceve{width:188px;margin-bottom:-170px}
-/* uygulama goruntuleri */
-.uclu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-figure{margin:0}
-.pencere{border-radius:18px;overflow:hidden;border:1px solid rgba(196,181,253,.22);background:var(--bg2);box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.4)}
-.pencere img,.pencere video{display:block;width:100%;height:auto}
-figcaption{color:var(--soluk);font-size:14px;margin-top:12px}
-figcaption b{color:var(--tx);font-weight:600}
-.dipnot{color:var(--soluk);font-size:12.5px;margin-top:18px;opacity:.85}
-/* android */
-.mobil{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.mobil .cerceve{width:min(300px,100%);margin:0 auto}
-.liste{list-style:none;display:grid;gap:12px;margin:22px 0 26px;counter-reset:m}
-.liste li{counter-increment:m;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
-.liste li::before{content:counter(m);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(167,139,250,.45);color:var(--vurgu);font-weight:700;font-size:14px}
-.liste li b{color:var(--tx);font-weight:600}
-.uyari{border:1px solid var(--cizgi);background:var(--yuzey);border-radius:16px;padding:14px 16px;color:var(--soluk);font-size:13.5px;margin-top:18px}
-.uyari b{color:var(--tx)}
-ol.adimlar{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:a}
-.adim{counter-increment:a}
-.adim::before{content:counter(a);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(167,139,250,.45);color:var(--vurgu);font-weight:700;margin-bottom:12px}
-.adim h3{font-size:17px;margin-bottom:6px}
 details{border-bottom:1px solid var(--cizgi);padding:16px 0}
 summary{cursor:pointer;font-weight:600}
 details p{margin-top:8px;max-width:760px}
-.cta{margin:30px 0 56px;text-align:center;border:1px solid var(--cizgi);border-radius:28px;padding:52px 24px;background:radial-gradient(60% 130% at 50% 0,rgba(139,92,246,.24),transparent 70%),var(--yuzey)}
-.cta h2{margin-bottom:8px}.cta p{color:var(--soluk);margin-bottom:24px}
-.cta .dugmeler{justify-content:center}
 footer{color:var(--soluk);font-size:13px;padding:34px 0 46px;border-top:1px solid var(--cizgi)}
-.gel{opacity:0;transform:translateY(16px)}.gel.gor{opacity:1;transform:none;transition:opacity .6s,transform .6s}
-/* avatar bolumu */
-.avgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
-
-.avkart{padding:26px 26px 22px}
 .oyunlar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .oyunlar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--tx);background:rgba(11,7,22,.5);border:1px solid var(--cizgi);border-radius:11px;padding:8px 14px;cursor:pointer;transition:background .18s,border-color .18s}
 .oyunlar button:hover{border-color:rgba(196,181,253,.6)}
 .oyunlar button[aria-pressed=true]{background:linear-gradient(135deg,#7c3aed,#5b4be0);border-color:rgba(255,255,255,.22)}
 .oyunlar button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
 .sim-yok .oyunlar,.az-hareket .oyunlar{display:none}
-.avkart .sahne{padding-top:238px}
-.sim-yok .avkart .sahne{padding-top:20px}
-.diller{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.diller span{font-size:13.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--cizgi);background:rgba(11,7,22,.5)}
 .sozle{display:block;color:var(--soluk);font-size:12.5px;margin-top:12px}
 .sozle a{color:var(--vurgu)}
 .beyan{margin-top:14px;border:0;padding:0}
@@ -157,59 +111,7 @@ footer{color:var(--soluk);font-size:13px;padding:34px 0 46px;border-top:1px soli
 .beyan .metin{margin-top:12px;max-width:820px;font-size:12.5px;line-height:1.6;color:var(--soluk);border:1px solid var(--cizgi);border-radius:14px;padding:14px 18px;background:var(--yuzey)}
 .beyan ol,.beyan ul{padding-left:18px;display:grid;gap:6px}.beyan b{color:var(--tx);font-weight:600}.beyan p{margin-top:8px;font-size:12.5px}
 footer .alt-sat{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-@media(max-width:980px){.avlist{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.avlist{grid-template-columns:1fr}}
-@media(max-width:860px){.avgrid{grid-template-columns:1fr}.galeri,.mobil,.uclu{grid-template-columns:1fr}.mobil .cerceve{width:min(280px,80%)}}
-@media(max-width:760px){
- .galeri{margin-top:112px}.mobil figure{margin-top:84px}.cta{margin-top:120px}
- header nav{display:none}
- .kahraman{grid-template-columns:1fr;min-height:0;padding:34px 0}
- .kahraman>div:last-child{order:-1}.sivi{height:286px}
- .dugmeler a{flex:1 1 100%;justify-content:center}
- .serit{grid-template-columns:1fr 1fr}.serit div:nth-child(3){border-left:0}.serit div:nth-child(n+3){border-top:1px solid var(--cizgi)}
- .bento .kart,.bento .genis,.bento .dar{grid-column:1/-1}
- .avkart .sahne{padding-top:205px}
- .telefon{grid-template-columns:1fr}.bento .cerceve{justify-self:center;width:200px}
- ol.adimlar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
-/* v6 */
-.mini{text-decoration:none;color:#fff;font-weight:700;font-size:14px;padding:8px 16px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#3b6fd0);margin-left:18px}
-header nav{margin-left:auto}
-.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.akan{overflow:hidden;margin:0 0 26px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.yol{display:flex;width:max-content;animation:ak 70s linear infinite}.yol .es{display:flex}
-.yol span{white-space:nowrap;margin-right:12px;padding:9px 16px;border-radius:99px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--soluk);font-size:14px}
-.akan:hover .yol{animation-play-state:paused}@keyframes ak{to{transform:translateX(-50%)}}
-.secim{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:14px}
-.secim button{position:relative;font:inherit;font-size:13.5px;font-weight:600;color:var(--soluk);padding:8px 6px 11px;border-radius:16px;border:1px solid var(--cizgi);background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--b) 26%,transparent),transparent 72%),var(--yuzey);cursor:pointer;overflow:hidden;transition:border-color .25s,color .25s,transform .25s}
-.secim img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:50% 100%;margin:-10px 0 4px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.secim button:hover img,.secim [aria-selected=true] img{transform:translateY(-3px) scale(1.06)}
-.secim [aria-selected=true]{color:var(--tx);border-color:color-mix(in srgb,var(--b) 80%,#fff)}
-.secim i{position:absolute;left:0;bottom:0;height:3px;width:100%;transform:scaleX(var(--p,0));transform-origin:0 50%;background:color-mix(in srgb,var(--b) 70%,#fff)}
-.secim button:focus-visible,.dur:focus-visible,.mini:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
-.perde{position:relative;height:clamp(430px,calc(100vh - 340px),630px);border-radius:26px;overflow:hidden;border:1px solid rgba(196,181,253,.2);background:#0b0716 center/cover no-repeat;box-shadow:0 34px 90px -20px color-mix(in srgb,var(--b) 46%,transparent),0 24px 60px rgba(0,0,0,.5);transition:box-shadow .8s}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,50%);opacity:0;transition:opacity .7s}.film video.on{opacity:1}
-.perde::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,4,14,.9),rgba(6,4,14,.5) 28%,transparent 56%)}
-.kunye{position:absolute;left:30px;bottom:26px;right:300px;z-index:2;max-width:560px}
-.kunye article{display:none}.kunye article.on{display:block;animation:gir .6s cubic-bezier(.2,.8,.3,1)}
-@keyframes gir{from{opacity:0;transform:translateY(14px)}}
-.kunye h3{display:inline;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1}.kunye em{font-style:normal;color:color-mix(in srgb,var(--b) 24%,#fff);font-weight:600;margin-left:12px}.kunye article{text-shadow:0 1px 10px rgba(6,4,14,.75)}
-.kunye p{color:#e9e4f7;margin:8px 0 12px;font-size:16px;line-height:1.5}
-.kunye ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}.kunye li{font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(11,7,22,.62);border:1px solid rgba(255,255,255,.18)}
-.kucuk{position:absolute;right:22px;bottom:22px;z-index:2;width:clamp(170px,21vw,240px);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.24);background:rgba(11,7,22,.8);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.kucuk video{display:block;width:100%;height:auto}.kucuk figcaption{margin:0;padding:6px 11px 8px;font-size:12.5px;color:#e9e4f7}
-.dur{position:absolute;right:18px;top:18px;z-index:3;font:inherit;font-size:12.5px;font-weight:600;color:#fff;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.24);background:rgba(11,7,22,.6);cursor:pointer}
-#avatar{padding-top:40px}#avatar .giris{margin-bottom:16px;max-width:none}#avatar .avgrid{margin-top:46px}#avatar .avkart .sahne{padding-top:214px}
-.kaydir{display:grid;grid-template-columns:1.5fr 1fr;gap:46px;align-items:start}
-.tutul{position:sticky;top:max(96px,calc(50vh - 240px))}
-.cam{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid rgba(196,181,253,.22);box-shadow:0 30px 70px rgba(0,0,0,.5);background:var(--bg2)}
-.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.cam video.on{opacity:1}
-.ad2{min-height:min(62vh,520px);display:flex;flex-direction:column;justify-content:center;opacity:.34;transition:opacity .5s}.ad2.on{opacity:1}
-.ad2 h3{font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.015em;margin-bottom:8px}.ad2 p{color:var(--soluk);max-width:380px}
-.mesajlar{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.sohbet{display:grid;gap:9px;justify-items:start;padding:16px;border-radius:16px;border:1px solid var(--cizgi);background:rgba(11,7,22,.5)}
-.kart .sohbet p{color:var(--tx);font-size:14px;padding:9px 13px;border-radius:14px 14px 14px 4px;background:rgba(167,139,250,.16)}
-.kart .sohbet .biz{justify-self:end;border-radius:14px 14px 4px 14px;background:linear-gradient(135deg,#7c3aed,#5b4be0)}.sohbet small{color:var(--soluk);font-size:12px;justify-self:end}
 .tel{position:relative;border:0;padding:96px 0}
 #dalga{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:0;opacity:.62;background:radial-gradient(60% 60% at 25% 40%,rgba(109,40,217,.5),transparent),radial-gradient(50% 60% at 85% 50%,rgba(20,120,200,.4),transparent);-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .ikili{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
@@ -217,258 +119,199 @@ header nav{margin-left:auto}
 .camlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
 .camlar>div{padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(11,7,22,.42) 46%);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.28)}
 .camlar h3{font-size:17px;margin-bottom:3px}.camlar p{font-size:14.5px;color:#e4def5}
-.kurul{border:0}.kurul .liste{margin:14px 0}
-.sira{display:flex;justify-content:center;align-items:flex-end;margin:0 auto 22px;max-width:900px}.sira img{width:13.5%;height:auto;margin:0 -.5%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.sira img:hover{transform:translateY(-10px)}
-@media(max-width:980px){.kaydir{grid-template-columns:1.2fr 1fr;gap:28px}.ikili{gap:34px}}
-@media(max-width:860px){.ikili{grid-template-columns:1fr}.telvid .cerceve{width:min(270px,74%,calc((100vh - 120px)*.45))}.kunye{right:26px}.kucuk{bottom:auto;top:18px;right:18px;width:150px}.dur{right:auto;left:18px}}
-@media(min-width:761px) and (max-width:860px){.uclu{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){header nav{display:none}.mini{margin-left:auto}
- .secim{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px 14px;padding:2px 20px 6px;scrollbar-width:none}.secim::-webkit-scrollbar{display:none}.secim button{flex:0 0 92px;scroll-snap-align:center}
- .perde{height:auto;border-radius:22px;background-size:0}.film{position:relative;aspect-ratio:16/10}.perde::after{display:none}.kunye{position:static;padding:18px 20px 22px;max-width:none}.kunye em{display:block;margin:4px 0 0}.kucuk{width:118px;top:12px;right:12px}.kucuk figcaption{display:none}.dur{top:12px;left:12px}
- .kaydir{grid-template-columns:1fr;gap:0}.tutul{top:78px;z-index:2}.ad2{min-height:46vh;padding:14px 4px}.ad2.son{min-height:30vh}
- .mesajlar{grid-template-columns:1fr}.camlar{grid-template-columns:1fr}.tel{padding:64px 0}.sira{flex-wrap:wrap}.sira img{width:24%}.yol span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.akan{-webkit-mask:none;mask:none}.yol{width:auto;flex-wrap:wrap;gap:8px 0}.yol .es{display:none}}
+/* ---- v7: sade; kart yerine bosluk, tek buyuk film */
+body::before{background:radial-gradient(60vw 50vh at 82% 4%,rgba(139,92,246,.2),transparent 70%),radial-gradient(52vw 46vh at 4% 70%,rgba(46,140,200,.1),transparent 70%)}
+header{border:0}
+body>header{width:min(1120px,100% - 24px);margin:12px auto 0;display:flex;align-items:center;gap:22px;padding:10px 10px 10px 16px;border-radius:18px}
+.marka{color:var(--tx);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:22px}nav a{color:var(--soluk);text-decoration:none;font-size:14.5px}nav a:hover{color:var(--tx)}
+.dil{position:relative;border:0;padding:0}
+.dil summary{display:flex;align-items:center;gap:8px;list-style:none;padding:8px 12px;border-radius:12px;background:rgba(167,139,250,.12);font-size:14px;font-weight:600}
+.dil summary::-webkit-details-marker{display:none}
+.dil svg{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.dil div{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:170px;padding:6px;border-radius:14px;background:#1a1430;border:1px solid var(--cizgi);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.dil div a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--tx);text-decoration:none;font-size:14.5px}.dil div a:hover,.dil div a[aria-current]{background:rgba(167,139,250,.16)}
+.ust{border:0;background:none;padding:0;font-size:15px}
+section{border:0;padding:84px 0}
+h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.022em;line-height:1.14;text-wrap:balance;margin-bottom:12px}.giris{margin:0 0 34px;font-size:17.5px;max-width:640px}
+.dipnot{font-size:14px;margin-top:20px;opacity:1;max-width:640px}
+/* ne istersin */
+.iste{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.soz{display:grid;gap:2px}
+.soz button{font:inherit;font-size:19px;line-height:1.35;text-align:left;color:var(--soluk);background:none;border:0;padding:15px 4px 15px 20px;cursor:pointer;position:relative;transition:color .25s,transform .25s}
+.soz button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:rgba(196,181,253,.18)}
+.soz button::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(#c4b5fd,#7cc4f5);transform:scaleY(var(--p,0));transform-origin:top}
+.soz button:hover{color:var(--tx)}.soz button[aria-pressed=true]{color:#fff;font-weight:650}
+.soz button:focus-visible,.secim button:focus-visible,.dur:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px;border-radius:8px}
+.masa{position:relative;aspect-ratio:16/10.5;border-radius:26px;overflow:hidden;background:radial-gradient(70% 90% at 15% 10%,#5b2ec9,transparent 70%),radial-gradient(70% 80% at 95% 90%,#1670b8,transparent 70%),radial-gradient(50% 60% at 80% 10%,#b13a8c,transparent 70%),#1b1238;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.sh{position:absolute;inset:0 0 62px;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.sh.on{opacity:1;visibility:visible}
+.cevap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:92%;padding:8px 18px 8px 9px;border-radius:99px;background:rgba(12,7,26,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:15px;line-height:1.3;width:max-content}.cevap img{border-radius:8px;flex:none}
+.pn{background:#f7f6fb;color:#1c1730;border-radius:16px;box-shadow:0 24px 50px rgba(10,4,30,.45);overflow:hidden}
+.pn header{position:static;margin:0;width:auto;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:0;background:#ebe8f5;-webkit-backdrop-filter:none;backdrop-filter:none}.pn header i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b9df0)}.pn header b{width:90px;height:9px;border-radius:9px;background:#cbc5de}
+.sohb{width:min(330px,74%);height:min(270px,84%);display:flex;flex-direction:column;align-items:flex-start}.sohb header{align-self:stretch}
+.sohb p{font-size:15px;padding:8px 14px;border-radius:15px 15px 15px 4px;background:#e4e0f1;margin:14px 14px 0;line-height:1.35}.sohb .b{align-self:flex-end;background:#6d3fe0;color:#fff;border-radius:15px 15px 4px 15px;margin-top:8px}
+.sohb .kutu{align-self:stretch;margin:auto 12px 12px;height:40px;border-radius:20px;background:#fff;border:1px solid #d8d3e8;display:flex;align-items:center;padding:0 14px;font-size:15px}.kutu span{white-space:nowrap;overflow:hidden}.kutu em{width:2px;height:18px;background:#6d3fe0;margin-left:1px}
+.on .kutu span{animation:yaz 1.1s steps(12) .5s both,git .01s linear 2.7s forwards}.on .kutu em{animation:yan .8s steps(2) infinite}.on .sohb .b{animation:cik .45s cubic-bezier(.2,1.5,.4,1) 2.7s both}
+@keyframes yaz{from{max-width:0}to{max-width:260px}}@keyframes git{to{opacity:0;max-width:0}}@keyframes yan{50%{opacity:0}}@keyframes cik{from{opacity:0;transform:translateY(18px) scale(.8)}}
+.saat{width:min(44%,190px)}.saat circle{fill:rgba(12,7,26,.35);stroke:rgba(255,255,255,.18);stroke-width:7}.saat .d{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:60px 60px}.saat text{fill:#fff;font:700 24px "Segoe UI",system-ui,sans-serif;text-anchor:middle}
+.on .saat .d{animation:ak 2.6s ease-in-out .3s both}@keyframes ak{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+.bild{position:absolute;right:20px;bottom:10px;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;border-radius:18px;background:rgba(250,248,255,.95);color:#1c1730;box-shadow:0 20px 44px rgba(10,4,30,.4)}.bild img{border-radius:10px}.on .bild{animation:gel_ .55s cubic-bezier(.2,1.2,.4,1) 2.8s both}@keyframes gel_{from{opacity:0;transform:translateX(60px)}}
+.ses{display:flex;align-items:center;gap:9px;height:46%;align-self:end}.ses b{width:11px;height:100%;border-radius:9px;background:linear-gradient(#fff,#c4b5fd);transform:scaleY(.12)}.on .ses b{animation:oyn .62s ease-in-out calc(var(--i)*-.13s) infinite alternate}
+.on .ses{animation:kis 1.1s ease-in-out 1.2s both}@keyframes oyn{from{transform:scaleY(.22)}to{transform:scaleY(1)}}@keyframes kis{from{transform:scaleY(1)}to{transform:scaleY(.2);opacity:.6}}
+.kay{width:46%;height:9px;border-radius:9px;background:rgba(255,255,255,.22);align-self:start;margin-top:22px}.kay i{display:block;height:100%;width:22%;border-radius:9px;background:#fff}.on .kay i{animation:az_ 1.1s ease-in-out 1.2s both}@keyframes az_{from{width:86%}to{width:22%}}
+.afis{position:absolute;width:27%;aspect-ratio:2/3;border-radius:16px;box-shadow:0 24px 50px rgba(10,4,30,.5)}.a1{background:linear-gradient(160deg,#0f766e,#083344);transform:translateX(-82%) rotate(-9deg) scale(.88)}.a3{background:linear-gradient(160deg,#9f1239,#3b0764);transform:translateX(82%) rotate(9deg) scale(.88)}
+.a2{background:radial-gradient(90% 40% at 50% 108%,#120726 60%,transparent 61%),radial-gradient(circle at 50% 44%,#fff2c9 0 15%,#ffb35c 16% 17%,transparent 40%),linear-gradient(#2a1a6b,#d1497a 62%,#ff9d5c);display:grid;place-items:center}.a2 svg{width:40%;opacity:0}
+.on .a2{animation:one 1s cubic-bezier(.2,1.3,.4,1) .7s both}.on .a2 svg{animation:bel .4s 1.9s forwards}@keyframes one{from{transform:scale(.88)}to{transform:scale(1.14)}}@keyframes bel{to{opacity:.95}}.on .a1{animation:sol .9s ease .1s both}.on .a3{animation:sag .9s ease .1s both}@keyframes sol{from{transform:scale(.8)}}@keyframes sag{from{transform:scale(.8)}}
+.sayfa{position:absolute;left:9%;width:50%;height:70%}.sayfa u,.uc u,.cep u{display:block;height:11px;border-radius:9px;background:#dcd7ea;margin:16px 16px 0}.sayfa u:first-of-type{height:34%;background:linear-gradient(120deg,#8b5cf6,#60a5fa)}.sayfa u:last-child{width:50%}
+.cep{position:absolute;right:12%;width:18%;aspect-ratio:9/18.5;border-radius:20px;background:#f7f6fb;border:5px solid #0c0718;box-shadow:0 24px 50px rgba(10,4,30,.5);overflow:hidden}.cep u{margin:0;height:52%;border-radius:0;background:linear-gradient(120deg,#8b5cf6,#60a5fa);opacity:0}.on .cep u{animation:bel .5s 2.1s forwards}
+.uc{position:absolute;left:24%;width:20%;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:0 18px 40px rgba(10,4,30,.4);opacity:0}.uc u{margin:12px 12px 0}.uc u:first-child{height:46%;background:linear-gradient(120deg,#8b5cf6,#60a5fa)}.on .uc{animation:ucu 1.4s cubic-bezier(.5,0,.3,1) .7s both}@keyframes ucu{0%{opacity:0;transform:none}20%{opacity:1;transform:translateY(-14%) scale(1.05)}85%{opacity:1}100%{opacity:0;transform:translate(215%,0) scale(.5)}}
+/* karakterler */
+.film{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:#120d22 center/cover;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.film video.on{opacity:1}
+.dur{position:absolute;right:16px;top:16px;font:600 13px/1 inherit;font-family:inherit;color:#fff;border:0;border-radius:99px;padding:10px 15px;background:rgba(10,6,20,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;opacity:.75}.dur:hover{opacity:1}
+.secim{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.secim button{font:inherit;font-weight:600;color:var(--soluk);background:none;border:0;border-radius:99px;padding:9px 16px 9px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background .2s,color .2s}
+.secim button::before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 45%),var(--b);box-shadow:0 0 0 1px #fff2}
+.secim button:hover{color:#fff}.secim button[aria-selected=true]{color:#fff;background:rgba(167,139,250,.18)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:44px;align-items:end}
+.huy{display:grid;align-self:start}.huy article{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.huy article.on{opacity:1;visibility:visible}.huy h3,.simkart h3{font-size:26px;letter-spacing:-.01em;margin-bottom:8px}.huy p{font-size:19px;color:var(--soluk);line-height:1.5}.simkart p{color:var(--soluk)}
+.sahne{padding-top:190px}.tunek{flex-wrap:wrap;padding:8px}.tunek .oyunlar{margin:0}
+/* telefon */
+.tel{padding:110px 0}.telvid .cerceve{width:min(330px,100%,calc((100vh - 110px)*.46));padding:8px;border-radius:44px;border:0;background:#07040f;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 40px 80px rgba(0,0,0,.55)}.cerceve video{border-radius:37px;aspect-ratio:840/1818}
+.camlar p{font-size:14px}
+#sorular{padding-bottom:60px;max-width:820px}#sorular details{padding:20px 0}#sorular summary{font-size:18px}#sorular p{font-size:16px;color:var(--soluk)}
+footer{border:0;padding:20px 0 60px}footer a{color:inherit}
+@media(max-width:860px){.iste,.iki{grid-template-columns:1fr;gap:28px}.soz button{font-size:17px;padding:11px 4px 11px 18px}.ikili{grid-template-columns:1fr;gap:44px}}
+@media(max-width:760px){nav{display:none}.dil{margin-left:auto}section{padding:60px 0}.film{margin:0 -20px;border-radius:0}.secim{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:14px -20px 0;padding:4px 20px;scrollbar-width:none}.secim button{white-space:nowrap;flex:none}.cevap{font-size:14px}.sh{inset:0 0 56px}}
+@media(max-width:860px){.kahraman{grid-template-columns:1fr;gap:20px;min-height:0;padding-top:48px}.secim{gap:0}.secim button{padding:9px 11px 9px 9px}}
+@media(max-width:560px){.kahraman{padding-top:22px;gap:0}.sivi{height:200px;min-height:0}.dugmeler>a{flex:1 1 100%}.masa{aspect-ratio:1/.92}.sohb{width:78%}.afis{width:34%}.cep{width:24%}}
+@media(prefers-reduced-motion:reduce){.on .sohb .b,.on .bild,.on .uc{animation:none}.cep u,.a2 svg{opacity:1}.kutu span{display:none}}
 </style>
 </head>
 <body>
-<div class="sar">
 <header>
-  <div class="marka"><img src="ikon.png" alt="" width="32" height="32">7x</div>
-  <nav><a class="nav" href="#avatar">Karakterler</a><a class="nav" href="#tema">Temalar</a><a class="nav" href="#ozellikler">Özellikler</a><a class="nav" href="#android">Telefon</a><a class="nav" href="#gizlilik">Gizlilik</a><a class="nav" href="#sorular">Sorular</a></nav>
-  <a class="mini" href="#indir">İndir</a>
+  <a class="marka" href="#indir"><img src="ikon.png" alt="" width="32" height="32">7x</a>
+  <nav><a href="#yapar">Neler yapar</a><a href="#karakterler">Karakterler</a><a href="#telefon">Telefon</a><a href="#sorular">Sorular</a></nav>
+  <details class="dil"><summary aria-label="Dil"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.300" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m15.300 10 4.100-1.350-2.550 3.500V7.850l2.550 3.500z"/></svg><span>Türkçe</span></summary><div><a href="./" data-k="tr" lang="tr" hreflang="tr" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.300" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m15.300 10 4.100-1.350-2.550 3.500V7.850l2.550 3.500z"/></svg>Türkçe</a><a href="en/" data-k="en" lang="en" hreflang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.600" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>English</a><a href="de/" data-k="de" lang="de" hreflang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.700h30v6.700H0z"/><path fill="#ffce00" d="M0 13.300h30V20H0z"/></svg>Deutsch</a><a href="fr/" data-k="fr" lang="fr" hreflang="fr"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0055a4" d="M0 0h10v20H0z"/><path fill="#ef4135" d="M20 0h10v20H20z"/></svg>Français</a><a href="es/" data-k="es" lang="es" hreflang="es"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg>Español</a><a href="ja/" data-k="ja" lang="ja" hreflang="ja"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>日本語</a></div></details>
 </header>
-
+<div class="sar">
 <main>
 <div class="kahraman" id="indir">
   <div>
-    <span class="ust"><i></i>Windows için sesli asistan · 6 dil</span>
+    <span class="ust">Windows için sesli asistan</span>
     <h1>Bilgisayarınla<br><span>konuş.</span></h1>
-    <p class="alt">7x söylediğini yapar, hatırlatır, öneri sunar. Üstelik canlı: seçtiğin karakter masaüstünde yaşar, seni fark eder, sana tepki verir.</p>
+    <p class="alt">Sen söylersin, 7x yapar. Seçtiğin karakter de masaüstünde yaşar ve seni fark eder.</p>
     <div class="dugmeler">
-      <a class="indir" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x-Kurulum.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
-        <span>Windows için indir<small>Windows 10 / 11 · kurulum dosyası</small></span>
-      </a>
-      <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg>
-        <span>Android için indir<small>telefon uygulaması (APK)</small></span>
-      </a>
+      <a class="indir" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x-Kurulum.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Windows için indir<small>Windows 10 / 11</small></span></a>
+      <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Android için indir<small>telefon kumandası (APK)</small></span></a>
     </div>
-    <span class="sozle">İndirerek <a href="#sorumluluk">sorumluluk beyanını</a> kabul etmiş olursun. <a href="#aydinlatma">Aydınlatma metni</a></span>
-    <span class="not">Güncellemeler uygulamanın içinden gelir. Android 7.0 ve üzeri; bilgisayarda 7x gerekir.</span>
+    <span class="sozle">İndirerek <a href="#sorumluluk">sorumluluk beyanını</a> kabul etmiş olursun.</span>
   </div>
   <div>
-    <div class="sivi"><img class="sim-yedek" src="img/simbiyot.webp" width="720" height="468" loading="lazy" decoding="async" alt="7x avatarı Mürekkep: parlak siyah, dokunaçlı, mavi gözlü sıvı yaratık"></div>
-    <div class="komut" data-tun data-komut data-g="2.2" data-gm="1.3"><span class="dalga" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="komut">“Chrome’u aç”</span></div>
+    <div class="sivi"><img class="sim-yedek" src="img/simbiyot.webp" width="720" height="468" loading="lazy" decoding="async" alt="7x karakteri Mürekkep: parlak siyah, dokunaçlı, mavi gözlü sıvı yaratık"></div>
+    <div class="komut" data-tun data-komut data-g="2.2" data-gm="1.3"><span class="dalga" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="komut">“Sesi kıs”</span></div>
     <span class="ipucu fareli">Canlı: fareyle yaklaş, sev, tutup fırlat.</span><span class="ipucu dokunmali">Canlı: dokun, tepki versin.</span>
   </div>
 </div>
 
-<div class="akan" role="group" aria-label="Örnek komutlar"><div class="yol"><span>“Chrome’u aç”</span><span>“Sesi kıs”</span><span>“10 dakika sonra çayı hatırlat”</span><span>“Yeni sekme aç”</span><span>“Bana bir film öner”</span><span>“Videoyu durdur”</span><span>“Tam ekran yap”</span><span>“İndirimdeki oyunları göster”</span><span>“Bunu bilgisayara gönder”</span><span>“Bu pencereyi kapat”</span><div aria-hidden="true" class="es"><span>“Chrome’u aç”</span><span>“Sesi kıs”</span><span>“10 dakika sonra çayı hatırlat”</span><span>“Yeni sekme aç”</span><span>“Bana bir film öner”</span><span>“Videoyu durdur”</span><span>“Tam ekran yap”</span><span>“İndirimdeki oyunları göster”</span><span>“Bunu bilgisayara gönder”</span><span>“Bu pencereyi kapat”</span></div></div></div>
-
-<div class="serit gel">
-  <div><strong>6 dil</strong><small>arayüz, komut, cevap, ses</small></div>
-  <div><strong>8 karakter</strong><small>ayrı huy, ayrı ses</small></div>
-  <div><strong>Cihazında</strong><small>üretilen konuşma</small></div>
-  <div><strong>İmzalı</strong><small>güncellemeler</small></div>
-</div>
-
-<section id="avatar">
-  <h2>Sekiz karakter, sekiz huy</h2>
-  <p class="giris">Birini seç, evini gör. Masaüstünde hareketleri o an oluşur; hiçbir anı bir öncekinin aynısı değildir.</p>
-  <div class="secim" role="tablist" aria-label="Karakterler"><button type="button" role="tab" id="s-ada" aria-controls="perde" aria-selected="true" tabindex="0" data-k="ada" style="--b:#3d4f9e"><img src="img/k/murekkep.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Mürekkep</span><i></i></button><button type="button" role="tab" id="s-jole" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="jole" style="--b:#8b3fd0"><img src="img/k/jole.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Jöle</span><i></i></button><button type="button" role="tab" id="s-ciy" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="ciy" style="--b:#1684be"><img src="img/k/ciy.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Çiy</span><i></i></button><button type="button" role="tab" id="s-civa" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="civa" style="--b:#8a94a8"><img src="img/k/civa.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Cıva</span><i></i></button><button type="button" role="tab" id="s-cakil" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="cakil" style="--b:#6f8a4c"><img src="img/k/cakil.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Çakıl</span><i></i></button><button type="button" role="tab" id="s-kor" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="kor" style="--b:#d9541a"><img src="img/k/kor.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Kor</span><i></i></button><button type="button" role="tab" id="s-tiftik" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="tiftik" style="--b:#b8803f"><img src="img/k/tiftik.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Tiftik</span><i></i></button><button type="button" role="tab" id="s-turna" aria-controls="perde" aria-selected="false" tabindex="-1" data-k="turna" style="--b:#147f8a"><img src="img/k/turna.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><span>Turna</span><i></i></button></div>
-  <div class="perde" id="perde" role="tabpanel" aria-labelledby="s-ada" style="--b:#3d4f9e">
-    <div class="film"><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
-    <div class="kunye"><article data-k="ada" class="on"><h3>Mürekkep</h3><em>Meraklı ve yaramaz</em><p>Kâğıtların üstünde yürür, ardında leke bırakır. Pencerelere tırmanır, kenardan sarkar.</p><ul><li>Dokunaçlarıyla tutunur</li><li>Mürekkep izi bırakır</li><li>İmlecini kovalar</li></ul></article><article data-k="jole"><h3>Jöle</h3><em>Neşeli ve yumuşacık</em><p>Zıplar, yaylanır, balon olur. Müzik duyunca yerinde duramaz.</p><ul><li>Dokununca titrer</li><li>Dans eder</li><li>Balon olup yükselir</li></ul></article><article data-k="ciy"><h3>Çiy</h3><em>Sakin ve meraklı</em><p>Bir avuç su. Süzülür, damlar, dağılıp yeniden birleşir; yanından balıklar geçer.</p><ul><li>Suda süzülür</li><li>Tutup yuvasına koy</li><li>Damlaya bölünür</li></ul></article><article data-k="civa"><h3>Cıva</h3><em>Soğukkanlı ve hızlı</em><p>Ayna gibi sıvı metal. Bir anda dağılır, bir anda toplanır.</p><ul><li>Çevresini yansıtır</li><li>Dağılır, toplanır</li><li>Akar gibi yürür</li></ul></article><article data-k="cakil"><h3>Çakıl</h3><em>Ağırbaşlı</em><p>Üst üste üç taş, biraz da yosun. Az hareket eder, ne yaptığını bilir.</p><ul><li>Dengede durur</li><li>Devrilir, yeniden dizilir</li><li>Dere kenarını sever</li></ul></article><article data-k="kor"><h3>Kor</h3><em>Tez canlı</em><p>İçin için yanar. Esinti alevini kısar, dinince yeniden harlanır.</p><ul><li>Lavda ısınır</li><li>Tutup taşıyabilirsin</li><li>Rüzgârda söner, harlanır</li></ul></article><article data-k="tiftik"><h3>Tiftik</h3><em>Utangaç ve uykucu</em><p>Yumuşacık bir tüy yumağı. Pencerenin arkasından bakar, minderinde kestirir.</p><ul><li>Tüyleri rüzgârda dalgalanır</li><li>Uykusu gelir</li><li>Saklanıp seni izler</li></ul></article><article data-k="turna"><h3>Turna</h3><em>Zarif</em><p>Ebru kâğıdından katlanmış turna. Kanat çırpar, açılıp kâğıt olur, yeniden katlanır.</p><ul><li>Süzülerek uçar</li><li>Açılır, katlanır</li><li>Rüzgâra uyar</li></ul></article></div>
-    <figure class="kucuk"><video muted loop playsinline preload="none" width="720" height="450"></video><figcaption>Masaüstü teması</figcaption></figure>
-    <button type="button" class="dur" aria-pressed="false"><span>Durdur</span></button>
-  </div>
-  <p class="dipnot">Görüntüler 7x’in kendi çiziminden kaydedildi. Evi istersen duvar kâğıdın olur, istemezsen yalnız karakter gezer.</p>
-  <div class="avgrid">
-    <div>
-      <h3 class="ara">Sayfadaki de canlı</h3>
-      <p class="giris" style="margin:0 0 18px">Seni izler, ürker, yorulunca uyur. Uygulamada Mürekkep ve Jöle bunları da yapar:</p>
-      <div class="haplar" style="margin-top:0"><span>Müzik çalınca dans eder</span><span>Pencerede trambolin</span><span>Pencere kenarından sarkar</span><span>Yeni pencereye meraklanır</span><span>İmleci kovalar</span></div>
+<section id="yapar">
+  <h2>Ne istersin? Söyle, yapsın.</h2>
+  <p class="giris">Birini seç, ne olduğunu izle.</p>
+  <div class="iste">
+    <div class="soz" role="group" aria-label="Neler yapar"><button type="button" aria-pressed="false">İlk sohbeti aç, geliyorum yaz, gönder</button><button type="button" aria-pressed="false">10 dakika sonra çayı hatırlat</button><button type="button" aria-pressed="false">Sesi kıs</button><button type="button" aria-pressed="false">Bana bir film öner</button><button type="button" aria-pressed="false">Bunu telefonuma gönder</button></div>
+    <div class="masa" id="masa">
+      <div class="sh" data-s="0"><div class="pn sohb"><header><i></i><b></b></header><p class="o">Neredesin?</p><p class="b">Geliyorum</p><div class="kutu"><span>Geliyorum</span><em></em></div></div></div>
+      <div class="sh" data-s="1"><svg class="saat" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="d" cx="60" cy="60" r="52" pathLength="100"/><text x="60" y="68">10:00</text></svg><div class="bild"><img src="ikon.png" alt="" width="36" height="36"><b>Çayın hazır</b></div></div>
+      <div class="sh" data-s="2"><div class="ses"><b style="--i:0"></b><b style="--i:5"></b><b style="--i:1"></b><b style="--i:6"></b><b style="--i:2"></b><b style="--i:7"></b><b style="--i:3"></b><b style="--i:8"></b><b style="--i:4"></b><b style="--i:0"></b><b style="--i:5"></b></div><div class="kay"><i></i></div></div>
+      <div class="sh" data-s="3"><div class="afis a1"></div><div class="afis a3"></div><div class="afis a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" fill="#fff"/></svg></div></div>
+      <div class="sh" data-s="4"><div class="pn sayfa"><header><i></i><b></b></header><u></u><u></u><u></u></div><div class="cep"><u></u></div><div class="uc"><u></u><u></u></div></div>
+      <p class="cevap" aria-live="polite"><img src="ikon.png" alt="" width="26" height="26"><span></span></p>
     </div>
-    <div class="kart avkart simkart gel"><h3>Canlı dene</h3><p>Mürekkep ya da Jöle’yi seç, dans ettir. Yaklaş, sev, tutup fırlat.</p>
-      <div class="sahne"><div class="tunek" data-tun data-g="1.5" data-gm="1.15" data-on="60"><span>Karakter</span><span class="renk"><button type="button" data-renk="siyah" aria-pressed="true">Mürekkep</button><button type="button" data-renk="mor" aria-pressed="false">Jöle</button></span></div>
-        <div class="oyunlar"><button type="button" data-oyun="dans" aria-pressed="false">Dans et</button><button type="button" data-oyun="zipla" aria-pressed="false">Zıpla</button></div></div></div>
+  </div>
+  <p class="dipnot">Uygulama aç, sekme kapat, videoyu durdur, tam ekran yap… Sık kullanılan komutlar anında çalışır.</p>
+</section>
+
+<section id="karakterler">
+  <h2>Sekiz karakter. Hangisi seninki?</h2>
+  <p class="giris">Evi, pencereleri, sesi ve huyu kendine ait.</p>
+  <div class="film" id="film" role="tabpanel" aria-label="Karakterin evi, temalı penceresi ve görev çubuğu"><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video><button type="button" class="dur" aria-pressed="false">Durdur</button></div>
+  <div class="secim" role="tablist" aria-label="Karakterler"><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="tiftik" style="--b:#c99355">Tiftik</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="kor" style="--b:#d9541a">Kor</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="turna" style="--b:#147f8a">Turna</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="ada" style="--b:#3d4f9e">Mürekkep</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="ciy" style="--b:#1684be">Çiy</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="jole" style="--b:#8b3fd0">Jöle</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="cakil" style="--b:#6f8a4c">Çakıl</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="civa" style="--b:#8a94a8">Cıva</button></div>
+  <div class="iki">
+    <div class="huy"><article data-k="tiftik" class="on"><h3>Tiftik</h3><p>Utangaç ve uykucu. Yumaklarıyla oynar, minderinde kestirir.</p></article><article data-k="kor"><h3>Kor</h3><p>Tez canlı. Rüzgârda söner gibi olur, sonra harlanır.</p></article><article data-k="turna"><h3>Turna</h3><p>Zarif. Kanat çırpar, açılıp kâğıt olur, yeniden katlanır.</p></article><article data-k="ada"><h3>Mürekkep</h3><p>Meraklı ve yaramaz. Kenarlardan uzanır, geçtiği yerde iz bırakır.</p></article><article data-k="ciy"><h3>Çiy</h3><p>Sakin. Bir avuç su: süzülür, dağılır, yeniden birleşir.</p></article><article data-k="jole"><h3>Jöle</h3><p>Neşeli ve yumuşacık. Müzik duyunca yerinde duramaz.</p></article><article data-k="cakil"><h3>Çakıl</h3><p>Ağırbaşlı. Üst üste üç taş, biraz yosun, bolca sabır.</p></article><article data-k="civa"><h3>Cıva</h3><p>Soğukkanlı. İmlecin yaklaşınca dağılır, uzaklaşınca toplanır.</p></article></div>
+    <div class="simkart"><h3>Canlı dene</h3><p>Bu bir video değil. Yaklaş, sev, tutup fırlat.</p>
+      <div class="sahne"><div class="tunek" data-tun data-g="1.5" data-gm="1.15" data-on="60"><span class="renk"><button type="button" data-renk="siyah" aria-pressed="true">Mürekkep</button><button type="button" data-renk="mor" aria-pressed="false">Jöle</button></span><span class="renk oyunlar"><button type="button" data-oyun="dans" aria-pressed="false">Dans et</button><button type="button" data-oyun="zipla" aria-pressed="false">Zıpla</button></span></div></div></div>
   </div>
 </section>
 
-
-<section id="tema">
-  <h2>Masaüstün de ona benzer</h2>
-  <p class="giris">Pencereler, düğmeler, görev çubuğu: hepsi karakterinin malzemesinden. Bir tıkla açılır, bir tıkla eskisine döner.</p>
-  <div class="kaydir">
-    <div class="tutul"><div class="cam"><video data-t="kor" muted loop playsinline preload="none" poster="vid/tema_kor.webp" data-src="vid/tema_kor.mp4" width="720" height="450" class="on"></video><video data-t="tiftik" muted loop playsinline preload="none" poster="vid/tema_tiftik.webp" data-src="vid/tema_tiftik.mp4" width="720" height="450"></video><video data-t="turna" muted loop playsinline preload="none" poster="vid/tema_turna.webp" data-src="vid/tema_turna.mp4" width="720" height="450"></video><video data-t="ada" muted loop playsinline preload="none" poster="vid/tema_ada.webp" data-src="vid/tema_ada.mp4" width="720" height="450"></video></div></div>
-    <div class="adimlar2"><div class="ad2 on" data-t="kor"><h3>Kenarlar kora döner</h3><p>Pencerenin çerçevesinde lav akar, köşelerinden kıvılcım kalkar.</p></div><div class="ad2" data-t="tiftik"><h3>Tüyler esintide dalgalanır</h3><p>Fareni hızlı geçir: tüyler kopar, uçuşur, sonra yerine yerleşir.</p></div><div class="ad2" data-t="turna"><h3>Kâğıt turnalar sallanır</h3><p>Her biri kendi ipinde. Rüzgâr çıkınca hepsi birlikte savrulur.</p></div><div class="ad2" data-t="ada"><h3>Kenardan dokunaçlar uzanır</h3><p>Pencerenin arkasında bir şey yaşıyor. Bazen bir kolunu gösterir.</p></div><div class="ad2 son" data-t="ada"><h3>Seçimin olduğu gibi kalır</h3><p>Koyu Windows koyu, açık Windows açık kalır. Kapatınca Windows eski görünümüne döner.</p></div></div>
-  </div>
-</section>
-
-<section id="ozellikler">
-  <h2>Neler yapar?</h2>
-  <p class="giris">Söyle, yapsın. Masanın başında değilsen telefonundan devam et.</p>
-  <div class="bento">
-    <div class="kart genis gel"><h3>Sesli komut</h3><p>Uygulama aç, sekme kapat, ses ayarla. Sık kullanılan komutlar anında yapılır.</p>
-      <div class="haplar"><span>“Chrome’u aç”</span><span>“Sesi kıs”</span><span>“Yeni sekme aç”</span><span>“Tam ekran yap”</span><span>“Bu pencereyi kapat”</span></div></div>
-    <div class="kart dar gel" data-tun data-yer="d" data-g=".85" data-a=".3,1"><h3>Altı dil</h3><p>Arayüz, komut, cevap ve ses seçtiğin dilde.</p>
-      <div class="diller"><span>Türkçe</span><span>English</span><span>Deutsch</span><span>Français</span><span>Español</span><span lang="ja">日本語</span></div></div>
-    <div class="kart gel"><h3>Hatırlatma ve zamanlayıcı</h3><p>“10 dakika sonra suyu içmeyi hatırlat.” “15 dakikalık zamanlayıcı kur.” Kayıtlar 7x kapansa da kaybolmaz; internete hiçbir şey gitmez.</p></div>
-    <div class="kart gel"><h3>Öneri kartı</h3><p>Şarkı, video ya da film önerir; Steam ve Epic’te indirimdeki ve ücretsiz oyunları gösterir. “Evet” dersen açar.</p></div>
-    <div class="kart genis gel mesajlar"><div><h3>Bize yaz, cevabını burada gör</h3><p>Soru, sorun ya da öneri: ana pencerenin sağ altındaki Mesajlar’dan yaz. Cevap aynı yere gelir, 7x haber verir.</p></div>
-      <div class="sohbet"><p>Tiftik temasına ay ışığı eklenebilir mi?</p><p class="biz">Güzel fikir, not aldık.</p><small>Örnek yazışma</small></div></div>
-    <div class="kart dar gel"><h3>Medya denetimi</h3><p>Hangi sekmede çalıyorsa o videoyu oynatır, durdurur; “tam ekran yap” der demez büyütür.</p></div>
-    <div class="kart gel"><h3>Telefon ↔ bilgisayar</h3><p>Telefonda baktığın sayfayı “bunu bilgisayara gönder” diyerek bilgisayarda aç; bilgisayardakini telefona gönder.</p></div>
-    <div class="kart gel"><h3>Konuşma bilgisayarında</h3><p>7x’in sesi bilgisayarının içinde üretilir; konuşmak için internet gerekmez.</p></div>
-    <div class="kart gel"><h3>Bildirim kartı</h3><p>Sağ altta küçük bir kart: karakterinin renginde, şeffaf cam ya da sade. Sen seçersin.</p></div>
-    <div class="kart gel"><h3>Kayıtlı hareketler</h3><p>Kaydı başlat, tıklamalarını yap. Sonra tek sözle aynısını tekrarlat.</p></div>
-  </div>
-</section>
-
-<section id="android" class="tel">
+<section id="telefon" class="tel">
   <canvas id="dalga" aria-hidden="true"></canvas>
   <div class="ikili">
-    <div class="telvid"><span class="cerceve" data-tun data-g=".85"><video id="telv" muted loop playsinline preload="none" poster="vid/telefon.webp" data-src="vid/telefon.mp4" width="560" height="1212" aria-label="7x telefon uygulaması: sıvı cam düğmeler, ses kaydırıcısı ve bilgisayar ekranı"></video></span></div>
+    <div class="telvid"><span class="cerceve"><video id="telv" muted loop playsinline preload="none" poster="vid/telefon_tr.webp" data-src="vid/telefon_tr.mp4" width="840" height="1818" aria-label="7x telefon uygulamasının ekranı"></video></span></div>
     <div>
       <h2>Bilgisayarın cebinde</h2>
-      <p class="giris">Sıvı camdan bir kumanda. Arkasında ışık akar, sen kaydırırsın.</p>
-      <div class="camlar">
-        <div><h3>Konuş</h3><p>Telefona söyle, bilgisayar yapsın.</p></div>
-        <div><h3>Ekranını gör</h3><p>Bilgisayar ekranı canlı gelir; altındaki alan touchpad olur.</p></div>
-        <div><h3>Tek dokunuş</h3><p>Ses, medya tuşları, kilitle, ekran resmi.</p></div>
-        <div><h3>Gönder</h3><p>Sayfayı ya da dosyayı telefonla bilgisayar arasında taşı.</p></div>
-      </div>
-      <div class="dugmeler"><a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg>
-        <span>Android için indir<small>telefon uygulaması (APK)</small></span>
-      </a></div>
-      <details class="kurul"><summary>Android’e nasıl kurulur?</summary><ol class="liste">
-        <li><span><b>Bilgisayara 7x’i kur.</b> Telefon uygulaması tek başına çalışmaz; bilgisayardaki 7x’e bağlanır.</span></li>
-        <li><span><b>APK’yi telefona indir ve aç.</b> Telefon, tarayıcın için “bilinmeyen uygulamaları yükleme” izni isteyebilir; bu izni yalnız bu kurulum için ver.</span></li>
-        <li><span><b>QR ile eşleştir.</b> Bilgisayarda 7x’te <b>Telefon</b>’a bas, uygulamayla QR kodu okut ve onay kodunu doğrula.</span></li>
-      </ol><p class="uyari"><b>Play Store’da değil.</b> APK’yi yalnız bu sayfadaki düğmeden indir. Uygulama sonraki sürümlerini eşleştiği bilgisayardaki 7x’ten alır.</p></details>
+      <p class="giris">Sıvı camdan bir kumanda. Telefona söyle, bilgisayar yapsın.</p>
+      <div class="camlar"><div><h3>Konuş</h3><p>Telefondan sesli komut</p></div><div><h3>Ekranını gör</h3><p>Canlı görüntü ve touchpad</p></div><div><h3>Tek dokunuş</h3><p>Ses, medya, kilit</p></div><div><h3>Gönder</h3><p>Sayfa ve dosya aktarımı</p></div></div>
+      <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Android için indir</span></a>
     </div>
   </div>
-</section>
-
-<section id="gizlilik">
-  <h2>Kontrol sende</h2>
-  <p class="giris">Neyin nereye gittiğini bilerek kullan.</p>
-  <div class="uclu">
-    <div class="kart gel"><h3>Sohbet bilgisayarında</h3><p>Sohbet kendi bilgisayarında işlenir. Bulut seçeneği isteğe bağlıdır ve kapalı gelir.</p></div>
-    <div class="kart gel"><h3>Ekran senin izninle</h3><p>Telefon yeni bağlanırken QR ve onay koduyla eşleşir. Ekran yalnız telefonda “Göster”e basınca gelir; bu izni Ayarlar’dan tamamen kapatabilirsin.</p></div>
-    <div class="kart gel" data-tun data-yer="d" data-g=".85"><h3>İmzalı güncellemeler</h3><p>Yeni sürüm imzası ve özeti doğrulanmadan kurulmaz, senin onayın olmadan da hiç kurulmaz.</p></div>
-  </div>
-  <p class="uyari"><b>İnternete ne gider?</b> Dinleme açıkken duyulan konuşmalar yazıya çevrilmek için Google’a gider. Erişim denetimi için cihaz numaran ve sürüm bilgisi gönderilir. Kullanım ve hata bilgisi yalnız izin verirsen gider. Tamamı: <a href="#aydinlatma">Aydınlatma metni</a>.</p>
-</section>
-
-<section id="kurulum">
-  <h2>Üç adımda hazır</h2>
-  <ol class="adimlar">
-    <li class="adim"><h3>İndir</h3><p>Kurulum dosyasını indir ve çalıştır.</p></li>
-    <li class="adim"><h3>Kur</h3><p>Dilini seçersin; kurulum ona göre yapılır. İlk açılışta gereken dosyalar iner: internet ve boş disk alanı gerekir.</p></li>
-    <li class="adim"><h3>Konuş</h3><p>Mikrofonu aç ve komutunu söyle. İstersen karakterini seç, telefonunu QR ile eşleştir.</p></li>
-  </ol>
 </section>
 
 <section id="sorular">
-  <h2>Sık sorulanlar</h2>
-  <details data-tun data-yer="d" data-g=".8" data-a=".72,1"><summary>Windows “bilgisayarınızı korudu” uyarısı çıkarsa?</summary><p>Kurulum dosyası henüz kod imzalı değil, bu yüzden SmartScreen uyarabilir. Dosyayı yalnız bu sayfadaki düğmeden indirdiysen “Ek bilgi” ve “Yine de çalıştır” ile devam edebilirsin.</p></details>
-  <details><summary>Android uygulamasını nasıl kurarım?</summary><p>“Android için indir” ile 7x.apk dosyasını telefonuna indir ve aç. Uygulama Play Store’da olmadığı için telefon, tarayıcına “bilinmeyen uygulamaları yükleme” izni vermeni isteyebilir. Kurduktan sonra bilgisayardaki 7x’te Telefon’a basıp QR kodu okut.</p></details>
-  <details data-tun data-yer="d" data-g=".8" data-a=".72,1"><summary>Telefon uygulaması bilgisayar olmadan çalışır mı?</summary><p>Hayır. Uygulama, eşleştiği bilgisayardaki 7x’i kumanda eder; bilgisayarda 7x açık olmalı.</p></details>
-  <details><summary>İnternetsiz çalışır mı?</summary><p>Konuşma bilgisayarında üretilir. Söylediklerini yazıya çeviren ses tanıma ile öneriler için internet gerekir.</p></details>
-  <details><summary>Hangi dilleri konuşur?</summary><p>Türkçe, İngilizce, Almanca, Fransızca, İspanyolca ve Japonca. Dili kurulumda seçersin, sonra Ayarlar’dan değiştirebilirsin.</p></details>
-  <details data-tun data-yer="d" data-g=".8" data-a=".72,1"><summary>Güncelleme nasıl gelir?</summary><p>Bilgisayarda: yeni sürüm çıkınca uygulama haber verir; sen onaylamadan kurulmaz. Telefonda: uygulama güncellemesini eşleştiği bilgisayardaki 7x’ten alır.</p></details>
+  <h2>Merak ettiklerin</h2>
+  <details><summary>Windows “bilgisayarınızı korudu” derse?</summary><p>Kurulum dosyası henüz kod imzalı değil, bu yüzden uyarı çıkabilir. Yalnız bu sayfadan indirdiysen “Ek bilgi” ve “Yine de çalıştır” ile devam edebilirsin.</p></details>
+  <details><summary>Telefon uygulaması nasıl kurulur?</summary><p>Önce bilgisayara 7x’i kur; uygulama tek başına çalışmaz. APK’yi telefona indirip aç, tarayıcın için “bilinmeyen uygulamalar” iznini ver. Sonra 7x’te Telefon’a bas ve QR kodu okut. Play Store’da değil; yalnız bu sayfadan indir.</p></details>
+  <details><summary>İnternete ne gider?</summary><p>Dinleme açıkken konuşman yazıya çevrilmek için Google’a gider; 7x’in sesi bilgisayarında üretilir. Cihaz numaran ve sürümün erişim denetimi için gönderilir. Kullanım ve hata bilgisi yalnız izin verirsen gider. Tamamı <a href="#aydinlatma">aydınlatma metninde</a>.</p></details>
+  <details><summary>Windows’umun görünümü geri gelir mi?</summary><p>Evet. Tema tek tıkla açılır, tek tıkla kapanır; koyu Windows koyu kalır. Güncellemeler de sen onaylamadan kurulmaz.</p></details>
 </section>
-<div class="cta gel" data-tun data-g="1" data-gm=".85" data-a=".62,.98">
-  <div class="sira" aria-hidden="true"><img src="img/k/murekkep.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/jole.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/ciy.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/civa.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/cakil.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/kor.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/tiftik.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><img src="img/k/turna.webp" width="400" height="300" loading="lazy" decoding="async" alt=""></div>
-  <h2>Hangisi seninle gelsin?</h2>
-  <p>Kur, birini seç, konuş. İstediğin zaman değiştirebilirsin.</p>
-  <div class="dugmeler">
-    <a class="indir" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x-Kurulum.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Windows için indir</span></a>
-    <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Android için indir</span></a>
-  </div>
-  <span class="sozle">İndirerek <a href="#sorumluluk">sorumluluk beyanını</a> kabul etmiş olursun. <a href="#aydinlatma">Aydınlatma metni</a></span>
-</div>
 </main>
-
 <footer>
-  <div class="alt-sat"><span>© 2026 7x</span><span>Destek: <a href="mailto:7xasistansupport@gmail.com" style="color:inherit">7xasistansupport@gmail.com</a></span></div>
-  <details class="beyan" id="sorumluluk"><summary>Sorumluluk beyanı</summary>
-    <div class="metin"><ol>
-      <li><b>Olduğu gibi sunulur.</b> 7x'in kesintisiz, hatasız ya da her bilgisayarda aynı şekilde çalışacağına dair garanti verilmez.</li>
-      <li><b>Senin adına işlem yapar.</b> 7x komutunla uygulama açar, kapatır, yazı yazar, dosya gönderir. Komutu yanlış anlayabilir; önemli işlerde sonucu kontrol et ve dosyalarını yedekle.</li>
-      <li><b>Güvenlik.</b> Bağlantıları şifreler, güncellemeleri imzayla doğrularız; yine de hiçbir yazılım tamamen güvenli değildir. Bilgisayarına, telefonuna, hesaplarına ya da ağına yapılan izinsiz erişimden (sızma, hacklenme), zararlı yazılımdan, veri kaybından ya da çalınmasından doğan zarardan, yasaların izin verdiği ölçüde sorumlu değiliz.</li>
-      <li><b>Senin payına düşen.</b> 7x'i yalnız resmî sayfasından indir, Windows'unu güncel tut, telefon eşleştirme kodunu kimseyle paylaşma, bilgisayarını başkasına açık bırakma.</li>
-      <li><b>Yapay zekâ yanılabilir.</b> Cevaplar ve öneriler hatalı olabilir; sağlık, hukuk ve para konularında tek dayanağın 7x olmasın.</li>
-      <li><b>Başka şirketlerin hizmetleri.</b> YouTube, Google, Steam, Epic Games, WhatsApp ve benzerleri kendi kurallarına tabidir; 7x bu şirketlerle bağlantılı değildir. İndirimler, fiyatlar ve içerikler değişebilir.</li>
-      <li><b>Kullanım sana ait.</b> 7x'i yasalara aykırı işlerde, başkasının cihazında ya da verisinde izinsiz kullanma; bundan doğan sonuçlar kullanana aittir.</li>
-      <li><b>Yasal hakların saklıdır.</b> Bu metin, kasıt ve ağır kusur hâlleri ile tüketici ve kişisel veri mevzuatından doğan, vazgeçilemeyen haklarını sınırlamaz.</li>
-    </ol><p>Şüpheli bir durum görürsen: 7xasistansupport@gmail.com · Son güncelleme: 22 Aralık 2026</p></div>
-  </details>
-  <details class="beyan" id="aydinlatma"><summary>Aydınlatma metni</summary>
-    <div class="metin"><ul>
-      <li><b>Biz kimiz?</b> 7x. Verinle ilgili her şey için: 7xasistansupport@gmail.com</li>
-      <li><b>Her zaman gönderilen</b> 7x açılınca ve açıkken yarım saatte bir cihaz numaran, 7x sürümün ve Windows sürümün gönderilir. Amacı erişim denetimi. Cihaz numarası bilgisayarından türetilir; geriye çevrilemez.</li>
-      <li><b>İzin verirsen gönderilen</b> 7x'in açık kaldığı süre, komut sayısı, telefonunu uygulamayla mı tarayıcıyla mı bağladığın, hatanın türü ve koddaki yeri; 7x açıkken on dakikada bir ve kapanırken. Amacı hataları bulup düzeltmek ve 7x'in nasıl kullanıldığını anlamak. İznini Ayarlar &gt; Gelişmiş'ten istediğin an geri alırsın.</li>
-      <li><b>Yalnız “evet” dersen gönderilen</b> 7x bir komutu yapamazsa göndermeyi sorar. Onaylarsan o cümle ve o sırada açık uygulamanın adı gönderilir.</li>
-      <li><b>Mesajlar bölümünden yazdıkların</b> Yazdığın metin, cihaz numaran ve 7x sürümünle birlikte bize gelir. Sonraki bir saat 7x iki dakikada bir cevap var mı diye bakar. Amacı sana cevap vermek.</li>
-      <li><b>Bize gönderilmeyen</b> Onayladığın cümle ve yazdığın mesajlar dışında söylediklerin, ekranın, dosyaların ve adın.</li>
-      <li><b>Nerede, ne kadar durur?</b> Cloudflare'daki veritabanımızda. Kullanım özeti 180, gönderdiğin cümleler 90, yazışmalar son mesajdan 180 gün sonra silinir. Cihaz numaran, sürümlerin ve hata özetleri silinmesini isteyene kadar durur. IP adresini kaydetmeyiz.</li>
-      <li><b>Başka hizmetler</b> Dinleme açıkken duyulan konuşmalar yazıya çevrilmek için ses olarak Google'a gider. Telefonunu bağlarsan bağlantı Cloudflare üzerinden geçer. Bulut yapay zekâyı açarsan komutun ve ekran görüntün seçtiğin hizmete gider. Güncelleme, indirme, arama ve önerilerde GitHub, YouTube, Steam gibi siteler isteğini görür.</li>
-      <li><b>Hukuki sebep</b> Erişim denetimi için meşru menfaat, diğerleri için açık rızan.</li>
-      <li><b>Hakların (KVKK madde 11)</b> Verini öğrenebilir, düzeltilmesini ya da silinmesini isteyebilir, kime aktarıldığını sorabilir ve itiraz edebilirsin. Cihaz numaranı yazıp 7xasistansupport@gmail.com adresine e-posta at; en geç 30 günde cevap veririz.</li>
-    </ul><p>Son güncelleme: 30 Aralık 2026</p></div>
-  </details>
+  <div class="alt-sat"><span>© 2026 7x</span><span>Destek: <a href="mailto:7xasistansupport@gmail.com">7xasistansupport@gmail.com</a></span></div>
+  <details class="beyan" id="sorumluluk"><summary>Sorumluluk beyanı</summary><div class="metin"><ul><li><b>Olduğu gibi sunulur.</b> 7x'in kesintisiz, hatasız ya da her bilgisayarda aynı şekilde çalışacağına dair garanti verilmez.</li><li><b>Senin adına işlem yapar.</b> 7x komutunla uygulama açar, kapatır, yazı yazar, dosya gönderir. Komutu yanlış anlayabilir; önemli işlerde sonucu kontrol et ve dosyalarını yedekle.</li><li><b>Güvenlik.</b> Bağlantıları şifreler, güncellemeleri imzayla doğrularız; yine de hiçbir yazılım tamamen güvenli değildir. Bilgisayarına, telefonuna, hesaplarına ya da ağına yapılan izinsiz erişimden (sızma, hacklenme), zararlı yazılımdan, veri kaybından ya da çalınmasından doğan zarardan, yasaların izin verdiği ölçüde sorumlu değiliz.</li><li><b>Senin payına düşen.</b> 7x'i yalnız resmî sayfasından indir, Windows'unu güncel tut, telefon eşleştirme kodunu kimseyle paylaşma, bilgisayarını başkasına açık bırakma.</li><li><b>Yapay zekâ yanılabilir.</b> Cevaplar ve öneriler hatalı olabilir; sağlık, hukuk ve para konularında tek dayanağın 7x olmasın.</li><li><b>Başka şirketlerin hizmetleri.</b> YouTube, Google, Steam, Epic Games, WhatsApp ve benzerleri kendi kurallarına tabidir; 7x bu şirketlerle bağlantılı değildir. İndirimler, fiyatlar ve içerikler değişebilir.</li><li><b>Kullanım sana ait.</b> 7x'i yasalara aykırı işlerde, başkasının cihazında ya da verisinde izinsiz kullanma; bundan doğan sonuçlar kullanana aittir.</li><li><b>Yasal hakların saklıdır.</b> Bu metin, kasıt ve ağır kusur hâlleri ile tüketici ve kişisel veri mevzuatından doğan, vazgeçilemeyen haklarını sınırlamaz.</li></ul><p>Şüpheli bir durum görürsen: 7xasistansupport@gmail.com · Son güncelleme: 22 Aralık 2026</p></div></details>
+  <details class="beyan" id="aydinlatma"><summary>Aydınlatma metni</summary><div class="metin"><ul><li><b>Veri sorumlusu kim?</b> 7x. Verinle ilgili her şey için: 7xasistansupport@gmail.com</li><li><b>Her zaman gönderilen</b> 7x açılınca ve açıkken yarım saatte bir cihaz numaran, 7x sürümün ve Windows sürümün gönderilir. Amacı erişim denetimi. Cihaz numarası bilgisayarından türetilir; geriye çevrilemez.</li><li><b>İzin verirsen gönderilen</b> 7x'in açık kaldığı süre, komut sayısı, telefonunu uygulamayla mı tarayıcıyla mı bağladığın, hatanın türü ve koddaki yeri; 7x açıkken on dakikada bir ve kapanırken. Amacı hataları bulup düzeltmek ve 7x'in nasıl kullanıldığını anlamak. İznini Ayarlar &gt; Gelişmiş'ten istediğin an geri alırsın.</li><li><b>Yapamadığı komutlar için izin verdiysen</b> 7x bir komutu yapamazsa o cümle ve o sırada açık uygulamanın adı gönderilir. Uzun sayılar ve e-posta adresleri silinir.</li><li><b>Mesajlar bölümünden yazdıkların</b> Yazdığın metin, cihaz numaran ve 7x sürümünle birlikte bize gelir. Sonraki bir saat 7x iki dakikada bir cevap var mı diye bakar. Amacı sana cevap vermek.</li><li><b>Bize gönderilmeyen</b> İzin verdiğin cümleler ve yazdığın mesajlar dışında söylediklerin, ekranın, dosyaların ve adın.</li><li><b>Nasıl toplanır, hangi sebeple?</b> 7x uygulaması üzerinden, internetle ve otomatik olarak. Hukuki sebebi: cihaz ve sürüm bilgisinde meşru menfaatimiz (KVKK 5/2-f), mesajlarında sana hizmet verebilmemiz (5/2-c), kullanım, hata ve komut bilgisinde açık rızan (5/1).</li><li><b>Kime gider, nerede durur?</b> Verini saklama hizmeti aldığımız Cloudflare'ın yurt dışındaki sunucularında tutarız. Reklam ya da satış için kimseyle paylaşmayız. IP adresini kaydetmeyiz.</li><li><b>Ne kadar durur?</b> Yapamadığı komutlar 90, kullanım özeti ve hatalar 180, yazışmalar son mesajdan 180, cihaz numaran 7x'i son kullandığın günden 365 gün sonra silinir. Erişimi kapatılan cihazın numarası kapalı kaldığı sürece durur.</li><li><b>Yurt dışındaki başka hizmetler</b> Dinleme açıkken duyulan konuşmalar yazıya çevrilmek için ses olarak Google'a gider. Telefonunu bağlarsan bağlantı Cloudflare üzerinden geçebilir. Bulut yapay zekâyı açarsan komutun ve ekran görüntün seçtiğin hizmete gider. Güncelleme, indirme, arama ve önerilerde GitHub, YouTube, Steam gibi siteler isteğini görür.</li><li><b>Hakların (KVKK madde 11)</b> Verinin işlenip işlenmediğini, ne için kullanıldığını ve kime aktarıldığını öğrenebilir; düzeltilmesini, silinmesini ve bunun aktarılan yerlere bildirilmesini isteyebilir; otomatik değerlendirmeyle aleyhine çıkan sonuca itiraz edebilir ve zararının giderilmesini talep edebilirsin. Cihaz numaranı yazıp 7xasistansupport@gmail.com adresine e-posta at; en geç 30 günde ücretsiz cevap veririz. Cevabımız yetmezse Kişisel Verileri Koruma Kurulu'na şikâyet edebilirsin.</li></ul><p>Son güncelleme: 30 Aralık 2026</p></div></details>
+  <details class="beyan" id="riza"><summary>Açık rıza metni</summary><div class="metin"><ul><li><b>Neye izin veriyorsun?</b> İki ayrı izin var, istediğini seçersin. Kullanım ve hata bilgisi: 7x'in açık kaldığı süre, komut sayısı, telefonunu nasıl bağladığın, hatanın türü ve koddaki yeri. Yapamadığı komut: söylediğin cümle ve o sırada açık uygulamanın adı.</li><li><b>Ne için?</b> Yalnız 7x'in hatalarını düzeltmek ve eksiklerini gidermek için.</li><li><b>Nereye gider?</b> Cloudflare'ın yurt dışındaki sunucularına. Verin orada başka bir ülkenin kurallarına tabi olur; Türkiye'deki kadar korunmayabilir ve hakkını aramak daha zor olabilir.</li><li><b>Zorunlu mu?</b> Hayır. İzin vermesen de 7x aynı şekilde çalışır.</li><li><b>Vazgeçersen</b> Ayarlar &gt; Gelişmiş'ten istediğin an kapatırsın, gönderim hemen durur. Daha önce gönderilenlerin silinmesi için 7xasistansupport@gmail.com adresine yaz.</li><li><b>Onayın</b> Aydınlatma metnini okuyup bir izni açtığında, o bilginin burada yazan amaçla işlenmesine ve yurt dışına aktarılmasına açık rıza vermiş olursun.</li></ul><p>Son güncelleme: 30 Aralık 2026</p></div></details>
 </footer>
 </div>
+<script>window.KOK="";window.KOMUTLAR=["Sesi kıs", "Bana bir film öner", "Bunu telefonuma gönder", "10 dakika sonra çayı hatırlat"];window.CEVAP=["Yazdım. Göndereyim mi?", "Tamam, 10 dakika sonra haber veririm.", "Kıstım.", "Bu akşam için bunu seçtim. Açayım mı?", "Gönderdim, telefonunda açık."];window.DUR=["Durdur","Oynat"];</script>
 <script src="simbiyot.js" defer></script>
-<script>
-(function(){
+<script>(function(){
   var S=function(q,k){return (k||document).querySelector(q);},H=function(q,k){return [].slice.call((k||document).querySelectorAll(q));};
-  var ac=function(){var d=/^#(sorumluluk|aydinlatma)$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d){d.open=true;d.scrollIntoView({block:"start"});}};
+  var ac=function(){var d=/^#(sorumluluk|aydinlatma|riza)$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d){d.open=true;d.scrollIntoView({block:"start"});}};
   addEventListener("hashchange",ac);ac();
-  var az=matchMedia("(prefers-reduced-motion: reduce)").matches,IO="IntersectionObserver" in window,g=H(".gel");
-  if(!az&&IO){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("gor");io.unobserve(e.target);}});},{threshold:.12});g.forEach(function(e){io.observe(e);});}
-  else g.forEach(function(e){e.classList.add("gor");});
+  var az=matchMedia("(prefers-reduced-motion: reduce)").matches,IO="IntersectionObserver" in window,R=window.KOK||"";
   var gorun=function(e,f,m){if(IO)new IntersectionObserver(function(l){f(l[l.length-1].isIntersecting);},{rootMargin:m||"0px",threshold:.05}).observe(e);else f(true);};
-  var yukle=function(v){if(!v.src&&v.dataset.src)v.src=v.dataset.src;},oyna=function(v){yukle(v);var p=v.play();if(p&&p.catch)p.catch(function(){});};
+  var oyna=function(v){if(!v.src&&v.dataset.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});};
+  // dil: secim hatirlanir, disari tiklayinca kapanir
+  var dl=S(".dil");H("a",dl).forEach(function(a){a.addEventListener("click",function(){try{localStorage.dil7x=a.dataset.k;}catch(e){}a.hash=location.hash;});});
+  document.addEventListener("click",function(e){if(!dl.contains(e.target))dl.open=false;});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dl.open){dl.open=false;S("summary",dl).focus();}});
 
-  // karakter perdesi: bir anda tek film oynar, gorunmezken durur
-  var P=S("#perde"),D=H(".secim button"),F=H(".film video",P),kv=S(".kucuk video",P),dur=S(".dur",P),su=0,ust=0,elle=az,gor=false,t0=0;
-  function sec(n,odak){
-    su=(n+D.length)%D.length;var b=D[su],k=b.dataset.k,o=F[ust],y=F[ust^=1];
-    D.forEach(function(e,i){e.setAttribute("aria-selected",i===su);e.tabIndex=i===su?0:-1;e.style.setProperty("--p",0);});
-    if(odak){b.focus({preventScroll:true});}
+  // ne istersin: secilen cumle masada canlanir, kimse dokunmazsa sirayla gecer
+  var B=H(".soz button"),M=H(".sh"),C=S(".cevap span"),SN=5600,si=-1,gor=false,elle=az,bas=0;
+  function goster(n){si=(n+B.length)%B.length;bas=performance.now();B.forEach(function(b,i){b.setAttribute("aria-pressed",i===si);b.style.setProperty("--p",i===si&&elle?1:0);});
+    M.forEach(function(e){e.classList.remove("on");});void M[si].offsetWidth;M[si].classList.add("on");C.textContent=CEVAP[si];}
+  B.forEach(function(b,i){b.addEventListener("click",function(){elle=true;goster(i);});});
+  function sira(t){if(!gor)return;if(!elle){var p=(t-bas)/SN;if(p>=1)goster(si+1);else if(p>0)B[si].style.setProperty("--p",p.toFixed(3));}requestAnimationFrame(sira);}
+  goster(0);gorun(S("#masa"),function(x){var y=x&&!gor;gor=x;if(y){goster(si);requestAnimationFrame(sira);}});
+
+  // karakterler: tek buyuk film, gorunmezken durur
+  var P=S("#film"),D=H(".secim button"),F=H("video",P),dur=S(".dur"),su=0,ust=0,fg=false,kap=az,kk=matchMedia("(max-width:760px)").matches?"_k":"";
+  function sec(n,odak){su=(n+D.length)%D.length;var b=D[su],k=b.dataset.k,o=F[ust],y=F[ust^=1];
+    D.forEach(function(e,i){e.setAttribute("aria-selected",i===su);e.tabIndex=i===su?0:-1;});if(odak)b.focus({preventScroll:true});
     var r=b.parentNode;if(r.scrollWidth>r.clientWidth)r.scrollTo({left:b.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:az?"auto":"smooth"});
-    H("article",P).forEach(function(e){e.classList.toggle("on",e.dataset.k===k);});
-    P.setAttribute("aria-labelledby",b.id);P.style.setProperty("--b",b.style.getPropertyValue("--b"));y.style.setProperty("--y",({cakil:0,ciy:20,kor:45,ada:72,jole:78,civa:78,tiftik:48,turna:62})[k]+"%");P.style.backgroundImage="url(vid/"+k+".webp)";
-    y.poster="vid/"+k+".webp";y.src="vid/"+k+".mp4";kv.poster="vid/tema_"+k+".webp";kv.src="vid/tema_"+k+".mp4";t0=performance.now();
-    y.classList.add("on");o.classList.remove("on");setTimeout(function(){if(F[ust]!==o)o.pause();},720);
-    if(gor&&!az&&dur.getAttribute("aria-pressed")==="false"){oyna(y);oyna(kv);}
-  }
-  D.forEach(function(b,i){b.addEventListener("click",function(){elle=true;sec(i);});b.addEventListener("keydown",function(e){var y={ArrowRight:1,ArrowLeft:-1}[e.key];if(y){e.preventDefault();elle=true;sec(su+y,true);}});});
-  function durdur(d){dur.setAttribute("aria-pressed",d);dur.firstChild.textContent=d?"Oynat":"Durdur";[F[ust],kv].forEach(function(v){d?v.pause():oyna(v);});}
-  dur.addEventListener("click",function(){var d=dur.getAttribute("aria-pressed")==="false";if(d)elle=true;durdur(d);});
-  sec(0);if(az)durdur(true);
-  gorun(P,function(x){gor=x;if(dur.getAttribute("aria-pressed")==="true")return;[F[ust],kv].forEach(function(v){x?oyna(v):v.pause();});t0=performance.now();});
-  setInterval(function(){
-    if(elle||!gor||document.hidden){return;}
-    var v=F[ust],p=v.duration?v.currentTime/v.duration:0;D[su].style.setProperty("--p",p);
-    if(p>.975||performance.now()-t0>15000)sec(su+1);
-  },120);
+    H(".huy article").forEach(function(e){e.classList.toggle("on",e.dataset.k===k);});
+    P.style.backgroundImage="url("+R+"vid/"+k+".webp)";y.poster=R+"vid/"+k+".webp";y.src=R+"vid/"+k+kk+".mp4";y.classList.add("on");o.classList.remove("on");setTimeout(function(){if(F[ust]!==o)o.pause();},650);if(fg&&!kap)oyna(y);}
+  F.forEach(function(v){v.addEventListener("click",function(){sec(su+1);});});
+  D.forEach(function(b,i){b.addEventListener("click",function(){sec(i);});b.addEventListener("keydown",function(e){var y={ArrowRight:1,ArrowLeft:-1}[e.key];if(y){e.preventDefault();sec(su+y,true);}});});
+  function yaz(){dur.setAttribute("aria-pressed",kap);dur.textContent=DUR[kap?1:0];}
+  dur.addEventListener("click",function(){kap=!kap;yaz();kap?F[ust].pause():oyna(F[ust]);});yaz();
+  P.style.backgroundImage="url("+R+"vid/"+D[0].dataset.k+".webp)";var ilk=true;
+  gorun(P,function(x){fg=x;if(x&&ilk){ilk=false;sec(0);}else if(!kap)x?oyna(F[ust]):F[ust].pause();},"200px");
 
-  // temalar: kaydirdikca gorunen adimin filmi oynar
-  var A=H(".ad2"),C=H(".cam video"),su2="kor",tg=false;
-  function tema(k){su2=k;C.forEach(function(v){var o=v.dataset.t===k;v.classList.toggle("on",o);if(o&&tg&&!az)oyna(v);else v.pause();});}
-  if(IO){var ia=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){A.forEach(function(a){a.classList.toggle("on",a===e.target);});tema(e.target.dataset.t);}});},{rootMargin:"-48% 0px -48% 0px"});A.forEach(function(a){ia.observe(a);});}
-  gorun(S(".cam"),function(x){tg=x;tema(su2);},"120px");
-
-  // telefon: film + arkada uygulamanin isik dalgalari
+  // telefon: arkada akan cam, video gorununce oynar
   var T=S(".tel"),tv=S("#telv"),cv=S("#dalga"),tgor=false,cer=S(".telvid .cerceve"),ciz=null;
-  if(az)tv.controls=true;
-  gorun(T,function(x){tgor=x;if(!az)x?oyna(tv):tv.pause();else yukle(tv);if(x&&ciz===null)ciz=kur();if(x&&ciz)requestAnimationFrame(ciz);},"80px");
+  if(az){tv.controls=true;tv.src=tv.dataset.src;}
+  gorun(T,function(x){tgor=x;if(!az)x?oyna(tv):tv.pause();if(x&&ciz===null)ciz=kur();if(x&&ciz)requestAnimationFrame(ciz);},"80px");
   function kur(){
     var gl;try{gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});}catch(e){}if(!gl)return false;
     var sh=function(t,k){var o=gl.createShader(t);gl.shaderSource(o,k);gl.compileShader(o);return o;},p=gl.createProgram();

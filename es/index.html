@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7x: el asistente de voz que vive en tu escritorio</title>
+<meta name="description" content="Asistente de voz para Windows. Dilo y está hecho. Ocho personajes vivos, seis idiomas, control desde el móvil.">
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="../ikon.png">
+<link rel="canonical" href="https://7x-app.github.io/es/">
+<link rel="alternate" hreflang="tr" href="https://7x-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://7x-app.github.io/en/">
+<link rel="alternate" hreflang="de" href="https://7x-app.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://7x-app.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://7x-app.github.io/es/">
+<link rel="alternate" hreflang="ja" href="https://7x-app.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://7x-app.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7x-app.github.io/es/">
+<meta property="og:title" content="7x: el asistente de voz que vive en tu escritorio">
+<meta property="og:description" content="Asistente de voz para Windows. Dilo y está hecho. Ocho personajes vivos, seis idiomas, control desde el móvil.">
+<meta property="og:image" content="https://7x-app.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* renkler: 7x'in varsayilan "Sivi Cam" temasi (zemin #0b0716, kart #1a1430, vurgu #8b5cf6/#a78bfa, yazi #fbfaff/#cfc8e8)
+   + simgenin mor-mavi gecisi */
+:root{--bg:#0b0716;--bg2:#120d22;--kart:#1a1430;--yuzey:rgba(167,139,250,.055);--cizgi:rgba(196,181,253,.14);
+ --tx:#fbfaff;--soluk:#cfc8e8;--vurgu:#a78bfa;--mor:#8b5cf6;--mavi:#7cc4f5;--canli:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden;display:flow-root}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(60vw 50vh at 82% 6%,rgba(139,92,246,.22),transparent 70%),
+ radial-gradient(52vw 46vh at 4% 60%,rgba(46,140,200,.13),transparent 70%),
+ radial-gradient(50vw 40vh at 60% 100%,rgba(109,40,217,.14),transparent 70%),
+ linear-gradient(rgba(196,181,253,.03) 1px,transparent 1px) 0 0/100% 56px,
+ linear-gradient(90deg,rgba(196,181,253,.03) 1px,transparent 1px) 0 0/56px 100%}
+a{color:var(--vurgu)}
+.sar{width:min(1120px,100% - 40px);margin:0 auto}
+header{position:sticky;top:12px;z-index:9;margin-top:12px;display:flex;align-items:center;justify-content:space-between;
+ padding:12px 18px;border:1px solid var(--cizgi);border-radius:18px;background:rgba(18,13,34,.72);
+ -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.marka{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.marka img{width:32px;height:32px;border-radius:9px}
+header a.nav{color:var(--soluk);text-decoration:none;font-size:14px;margin-left:18px}
+header a.nav:hover{color:var(--tx)}
+.kahraman{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 40px;min-height:min(78vh,720px)}
+.ust{font-size:13px;color:var(--vurgu);display:inline-flex;align-items:center;gap:9px;border:1px solid var(--cizgi);background:var(--yuzey);padding:6px 13px;border-radius:99px;margin-bottom:22px}
+.ust i{width:7px;height:7px;border-radius:50%;background:var(--canli);box-shadow:0 0 10px var(--canli)}
+h1{font-size:clamp(38px,6.4vw,70px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+h1 span{background:linear-gradient(100deg,#fff 8%,#c4b5fd 50%,#8fd0f7 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.alt{color:var(--soluk);font-size:18px;margin:20px 0 30px;max-width:540px}
+.dugmeler{display:flex;gap:12px;flex-wrap:wrap}
+.indir,.android,.ikinci{display:inline-flex;align-items:center;gap:11px;padding:15px 24px;border-radius:16px;font-weight:700;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.indir{background:linear-gradient(135deg,#7c3aed,#5b4be0 55%,#3b6fd0);color:#fff;border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 14px 34px rgba(109,40,217,.35),inset 0 1px 0 rgba(255,255,255,.28)}
+.android{background:rgba(167,139,250,.10);color:var(--tx);border:1px solid rgba(167,139,250,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.android:hover{border-color:rgba(196,181,253,.8)}
+.indir:hover,.android:hover{transform:translateY(-2px)}
+.indir:hover{box-shadow:0 18px 40px rgba(109,40,217,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.indir:focus-visible,.android:focus-visible,.ikinci:focus-visible,header a:focus-visible{outline:3px solid var(--mavi);outline-offset:3px}
+.indir svg,.android svg{width:20px;height:20px;flex:none}
+.indir small,.android small{display:block;font-weight:500;font-size:12px;opacity:.85;line-height:1.2}
+.indir span,.android span{line-height:1.25}
+.ikinci{padding:15px 22px;border:1px solid var(--cizgi);color:var(--tx);font-weight:600;background:var(--yuzey)}
+.ikinci:hover{border-color:rgba(196,181,253,.4)}
+.not{display:block;color:var(--soluk);font-size:13px;margin-top:14px}
+/* canli mini asistan (simbiyot.js): komut cubugunun ustunde yasar, sayfada kaydirdikca kenardan kenara sicrar */
+.sivi{position:relative;background:radial-gradient(50% 50% at 50% 62%,rgba(139,92,246,.34),rgba(124,196,245,.07) 62%,transparent);height:430px;max-width:480px;margin:0 auto}
+.sim-yedek{display:none}
+.sim-yok .sivi .sim-yedek{display:block;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:92%;height:auto}
+.komut{margin:0 auto;width:min(440px,100%);min-height:58px;display:flex;align-items:center;justify-content:center;gap:14px;padding:11px 18px;border-radius:18px;border:1px solid rgba(196,181,253,.26);background:linear-gradient(180deg,rgba(62,46,112,.92),rgba(26,20,48,.92));box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);font-size:16px}
+#komut{transition:opacity .2s;min-width:176px}
+.dalga{display:flex;align-items:center;gap:3px;height:24px}
+.dalga b{width:3px;border-radius:3px;background:var(--vurgu);height:24px;transform:scaleY(.28)}
+.ipucu{display:block;text-align:center;color:var(--soluk);font-size:13px;margin-top:12px;opacity:.85}
+.dokunmali,.sim-yok .ipucu{display:none}
+@media(hover:none){.fareli{display:none}.dokunmali{display:block}.sim-yok .dokunmali{display:none}}
+/* Mini asistan karti: alttaki cubuk yaratigin tunegi */
+.simkart{display:flex;flex-direction:column}
+.sahne{margin-top:auto;padding-top:176px}
+.tunek{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 8px 8px 16px;border-radius:16px;border:1px solid rgba(196,181,253,.24);background:linear-gradient(180deg,rgba(62,46,112,.85),rgba(26,20,48,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);font-size:13.5px;color:var(--soluk)}
+.renk{display:flex;gap:6px}
+.renk button{font:inherit;font-weight:600;color:var(--tx);background:rgba(11,7,22,.5);border:1px solid var(--cizgi);border-radius:11px;padding:7px 12px;cursor:pointer;transition:background .18s,border-color .18s}
+.renk button:hover{border-color:rgba(196,181,253,.6)}
+.renk button[aria-pressed=true]{background:linear-gradient(135deg,#7c3aed,#5b4be0);border-color:rgba(255,255,255,.22)}
+.renk button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.sim-yok .sahne{padding-top:20px}.sim-yok .tunek{display:none}
+.telefon{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
+.cerceve{display:block;padding:7px;border-radius:34px;background:#05030a;border:1px solid rgba(196,181,253,.28);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 6px rgba(139,92,246,.06)}
+.cerceve img,.cerceve video{display:block;width:100%;height:auto;border-radius:27px}
+details{border-bottom:1px solid var(--cizgi);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;max-width:760px}
+footer{color:var(--soluk);font-size:13px;padding:34px 0 46px;border-top:1px solid var(--cizgi)}
+.oyunlar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.oyunlar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--tx);background:rgba(11,7,22,.5);border:1px solid var(--cizgi);border-radius:11px;padding:8px 14px;cursor:pointer;transition:background .18s,border-color .18s}
+.oyunlar button:hover{border-color:rgba(196,181,253,.6)}
+.oyunlar button[aria-pressed=true]{background:linear-gradient(135deg,#7c3aed,#5b4be0);border-color:rgba(255,255,255,.22)}
+.oyunlar button:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.sim-yok .oyunlar,.az-hareket .oyunlar{display:none}
+.sozle{display:block;color:var(--soluk);font-size:12.5px;margin-top:12px}
+.sozle a{color:var(--vurgu)}
+.beyan{margin-top:14px;border:0;padding:0}
+.beyan summary{display:inline-block;cursor:pointer;font-weight:500;color:var(--soluk);text-decoration:underline;text-underline-offset:3px}
+.beyan summary:focus-visible{outline:3px solid var(--mavi);outline-offset:3px}
+.beyan .metin{margin-top:12px;max-width:820px;font-size:12.5px;line-height:1.6;color:var(--soluk);border:1px solid var(--cizgi);border-radius:14px;padding:14px 18px;background:var(--yuzey)}
+.beyan ol,.beyan ul{padding-left:18px;display:grid;gap:6px}.beyan b{color:var(--tx);font-weight:600}.beyan p{margin-top:8px;font-size:12.5px}
+footer .alt-sat{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+.tel{position:relative;border:0;padding:96px 0}
+#dalga{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:0;opacity:.62;background:radial-gradient(60% 60% at 25% 40%,rgba(109,40,217,.5),transparent),radial-gradient(50% 60% at 85% 50%,rgba(20,120,200,.4),transparent);-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.ikili{position:relative;z-index:1;display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.telvid{perspective:1100px}.telvid .cerceve{width:min(310px,100%,calc((100vh - 120px)*.45));margin:0 auto;transform:rotateY(var(--ry,0deg)) translateY(var(--ty,0px));will-change:transform}
+.camlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.camlar>div{padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(11,7,22,.42) 46%);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.28)}
+.camlar h3{font-size:17px;margin-bottom:3px}.camlar p{font-size:14.5px;color:#e4def5}
+@media(prefers-reduced-motion:reduce){.akan{-webkit-mask:none;mask:none}.yol{width:auto;flex-wrap:wrap;gap:8px 0}.yol .es{display:none}}
+/* ---- v7: sade; kart yerine bosluk, tek buyuk film */
+body::before{background:radial-gradient(60vw 50vh at 82% 4%,rgba(139,92,246,.2),transparent 70%),radial-gradient(52vw 46vh at 4% 70%,rgba(46,140,200,.1),transparent 70%)}
+header{border:0}
+body>header{width:min(1120px,100% - 24px);margin:12px auto 0;display:flex;align-items:center;gap:22px;padding:10px 10px 10px 16px;border-radius:18px}
+.marka{color:var(--tx);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:22px}nav a{color:var(--soluk);text-decoration:none;font-size:14.5px}nav a:hover{color:var(--tx)}
+.dil{position:relative;border:0;padding:0}
+.dil summary{display:flex;align-items:center;gap:8px;list-style:none;padding:8px 12px;border-radius:12px;background:rgba(167,139,250,.12);font-size:14px;font-weight:600}
+.dil summary::-webkit-details-marker{display:none}
+.dil svg{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.dil div{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:170px;padding:6px;border-radius:14px;background:#1a1430;border:1px solid var(--cizgi);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.dil div a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:var(--tx);text-decoration:none;font-size:14.5px}.dil div a:hover,.dil div a[aria-current]{background:rgba(167,139,250,.16)}
+.ust{border:0;background:none;padding:0;font-size:15px}
+section{border:0;padding:84px 0}
+h2{font-size:clamp(28px,3.3vw,42px);letter-spacing:-.022em;line-height:1.14;text-wrap:balance;margin-bottom:12px}.giris{margin:0 0 34px;font-size:17.5px;max-width:640px}
+.dipnot{font-size:14px;margin-top:20px;opacity:1;max-width:640px}
+/* ne istersin */
+.iste{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.soz{display:grid;gap:2px}
+.soz button{font:inherit;font-size:19px;line-height:1.35;text-align:left;color:var(--soluk);background:none;border:0;padding:15px 4px 15px 20px;cursor:pointer;position:relative;transition:color .25s,transform .25s}
+.soz button::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:rgba(196,181,253,.18)}
+.soz button::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(#c4b5fd,#7cc4f5);transform:scaleY(var(--p,0));transform-origin:top}
+.soz button:hover{color:var(--tx)}.soz button[aria-pressed=true]{color:#fff;font-weight:650}
+.soz button:focus-visible,.secim button:focus-visible,.dur:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--mavi);outline-offset:2px;border-radius:8px}
+.masa{position:relative;aspect-ratio:16/10.5;border-radius:26px;overflow:hidden;background:radial-gradient(70% 90% at 15% 10%,#5b2ec9,transparent 70%),radial-gradient(70% 80% at 95% 90%,#1670b8,transparent 70%),radial-gradient(50% 60% at 80% 10%,#b13a8c,transparent 70%),#1b1238;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.sh{position:absolute;inset:0 0 62px;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.sh.on{opacity:1;visibility:visible}
+.cevap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:92%;padding:8px 18px 8px 9px;border-radius:99px;background:rgba(12,7,26,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font-size:15px;line-height:1.3;width:max-content}.cevap img{border-radius:8px;flex:none}
+.pn{background:#f7f6fb;color:#1c1730;border-radius:16px;box-shadow:0 24px 50px rgba(10,4,30,.45);overflow:hidden}
+.pn header{position:static;margin:0;width:auto;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:0;background:#ebe8f5;-webkit-backdrop-filter:none;backdrop-filter:none}.pn header i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b9df0)}.pn header b{width:90px;height:9px;border-radius:9px;background:#cbc5de}
+.sohb{width:min(330px,74%);height:min(270px,84%);display:flex;flex-direction:column;align-items:flex-start}.sohb header{align-self:stretch}
+.sohb p{font-size:15px;padding:8px 14px;border-radius:15px 15px 15px 4px;background:#e4e0f1;margin:14px 14px 0;line-height:1.35}.sohb .b{align-self:flex-end;background:#6d3fe0;color:#fff;border-radius:15px 15px 4px 15px;margin-top:8px}
+.sohb .kutu{align-self:stretch;margin:auto 12px 12px;height:40px;border-radius:20px;background:#fff;border:1px solid #d8d3e8;display:flex;align-items:center;padding:0 14px;font-size:15px}.kutu span{white-space:nowrap;overflow:hidden}.kutu em{width:2px;height:18px;background:#6d3fe0;margin-left:1px}
+.on .kutu span{animation:yaz 1.1s steps(12) .5s both,git .01s linear 2.7s forwards}.on .kutu em{animation:yan .8s steps(2) infinite}.on .sohb .b{animation:cik .45s cubic-bezier(.2,1.5,.4,1) 2.7s both}
+@keyframes yaz{from{max-width:0}to{max-width:260px}}@keyframes git{to{opacity:0;max-width:0}}@keyframes yan{50%{opacity:0}}@keyframes cik{from{opacity:0;transform:translateY(18px) scale(.8)}}
+.saat{width:min(44%,190px)}.saat circle{fill:rgba(12,7,26,.35);stroke:rgba(255,255,255,.18);stroke-width:7}.saat .d{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:60px 60px}.saat text{fill:#fff;font:700 24px "Segoe UI",system-ui,sans-serif;text-anchor:middle}
+.on .saat .d{animation:ak 2.6s ease-in-out .3s both}@keyframes ak{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+.bild{position:absolute;right:20px;bottom:10px;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;border-radius:18px;background:rgba(250,248,255,.95);color:#1c1730;box-shadow:0 20px 44px rgba(10,4,30,.4)}.bild img{border-radius:10px}.on .bild{animation:gel_ .55s cubic-bezier(.2,1.2,.4,1) 2.8s both}@keyframes gel_{from{opacity:0;transform:translateX(60px)}}
+.ses{display:flex;align-items:center;gap:9px;height:46%;align-self:end}.ses b{width:11px;height:100%;border-radius:9px;background:linear-gradient(#fff,#c4b5fd);transform:scaleY(.12)}.on .ses b{animation:oyn .62s ease-in-out calc(var(--i)*-.13s) infinite alternate}
+.on .ses{animation:kis 1.1s ease-in-out 1.2s both}@keyframes oyn{from{transform:scaleY(.22)}to{transform:scaleY(1)}}@keyframes kis{from{transform:scaleY(1)}to{transform:scaleY(.2);opacity:.6}}
+.kay{width:46%;height:9px;border-radius:9px;background:rgba(255,255,255,.22);align-self:start;margin-top:22px}.kay i{display:block;height:100%;width:22%;border-radius:9px;background:#fff}.on .kay i{animation:az_ 1.1s ease-in-out 1.2s both}@keyframes az_{from{width:86%}to{width:22%}}
+.afis{position:absolute;width:27%;aspect-ratio:2/3;border-radius:16px;box-shadow:0 24px 50px rgba(10,4,30,.5)}.a1{background:linear-gradient(160deg,#0f766e,#083344);transform:translateX(-82%) rotate(-9deg) scale(.88)}.a3{background:linear-gradient(160deg,#9f1239,#3b0764);transform:translateX(82%) rotate(9deg) scale(.88)}
+.a2{background:radial-gradient(90% 40% at 50% 108%,#120726 60%,transparent 61%),radial-gradient(circle at 50% 44%,#fff2c9 0 15%,#ffb35c 16% 17%,transparent 40%),linear-gradient(#2a1a6b,#d1497a 62%,#ff9d5c);display:grid;place-items:center}.a2 svg{width:40%;opacity:0}
+.on .a2{animation:one 1s cubic-bezier(.2,1.3,.4,1) .7s both}.on .a2 svg{animation:bel .4s 1.9s forwards}@keyframes one{from{transform:scale(.88)}to{transform:scale(1.14)}}@keyframes bel{to{opacity:.95}}.on .a1{animation:sol .9s ease .1s both}.on .a3{animation:sag .9s ease .1s both}@keyframes sol{from{transform:scale(.8)}}@keyframes sag{from{transform:scale(.8)}}
+.sayfa{position:absolute;left:9%;width:50%;height:70%}.sayfa u,.uc u,.cep u{display:block;height:11px;border-radius:9px;background:#dcd7ea;margin:16px 16px 0}.sayfa u:first-of-type{height:34%;background:linear-gradient(120deg,#8b5cf6,#60a5fa)}.sayfa u:last-child{width:50%}
+.cep{position:absolute;right:12%;width:18%;aspect-ratio:9/18.5;border-radius:20px;background:#f7f6fb;border:5px solid #0c0718;box-shadow:0 24px 50px rgba(10,4,30,.5);overflow:hidden}.cep u{margin:0;height:52%;border-radius:0;background:linear-gradient(120deg,#8b5cf6,#60a5fa);opacity:0}.on .cep u{animation:bel .5s 2.1s forwards}
+.uc{position:absolute;left:24%;width:20%;aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:0 18px 40px rgba(10,4,30,.4);opacity:0}.uc u{margin:12px 12px 0}.uc u:first-child{height:46%;background:linear-gradient(120deg,#8b5cf6,#60a5fa)}.on .uc{animation:ucu 1.4s cubic-bezier(.5,0,.3,1) .7s both}@keyframes ucu{0%{opacity:0;transform:none}20%{opacity:1;transform:translateY(-14%) scale(1.05)}85%{opacity:1}100%{opacity:0;transform:translate(215%,0) scale(.5)}}
+/* karakterler */
+.film{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:#120d22 center/cover;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.film video.on{opacity:1}
+.dur{position:absolute;right:16px;top:16px;font:600 13px/1 inherit;font-family:inherit;color:#fff;border:0;border-radius:99px;padding:10px 15px;background:rgba(10,6,20,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;opacity:.75}.dur:hover{opacity:1}
+.secim{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.secim button{font:inherit;font-weight:600;color:var(--soluk);background:none;border:0;border-radius:99px;padding:9px 16px 9px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background .2s,color .2s}
+.secim button::before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 45%),var(--b);box-shadow:0 0 0 1px #fff2}
+.secim button:hover{color:#fff}.secim button[aria-selected=true]{color:#fff;background:rgba(167,139,250,.18)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:44px;align-items:end}
+.huy{display:grid;align-self:start}.huy article{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.huy article.on{opacity:1;visibility:visible}.huy h3,.simkart h3{font-size:26px;letter-spacing:-.01em;margin-bottom:8px}.huy p{font-size:19px;color:var(--soluk);line-height:1.5}.simkart p{color:var(--soluk)}
+.sahne{padding-top:190px}.tunek{flex-wrap:wrap;padding:8px}.tunek .oyunlar{margin:0}
+/* telefon */
+.tel{padding:110px 0}.telvid .cerceve{width:min(330px,100%,calc((100vh - 110px)*.46));padding:8px;border-radius:44px;border:0;background:#07040f;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 40px 80px rgba(0,0,0,.55)}.cerceve video{border-radius:37px;aspect-ratio:840/1818}
+.camlar p{font-size:14px}
+#sorular{padding-bottom:60px;max-width:820px}#sorular details{padding:20px 0}#sorular summary{font-size:18px}#sorular p{font-size:16px;color:var(--soluk)}
+footer{border:0;padding:20px 0 60px}footer a{color:inherit}
+@media(max-width:860px){.iste,.iki{grid-template-columns:1fr;gap:28px}.soz button{font-size:17px;padding:11px 4px 11px 18px}.ikili{grid-template-columns:1fr;gap:44px}}
+@media(max-width:760px){nav{display:none}.dil{margin-left:auto}section{padding:60px 0}.film{margin:0 -20px;border-radius:0}.secim{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:14px -20px 0;padding:4px 20px;scrollbar-width:none}.secim button{white-space:nowrap;flex:none}.cevap{font-size:14px}.sh{inset:0 0 56px}}
+@media(max-width:860px){.kahraman{grid-template-columns:1fr;gap:20px;min-height:0;padding-top:48px}.secim{gap:0}.secim button{padding:9px 11px 9px 9px}}
+@media(max-width:560px){.kahraman{padding-top:22px;gap:0}.sivi{height:200px;min-height:0}.dugmeler>a{flex:1 1 100%}.masa{aspect-ratio:1/.92}.sohb{width:78%}.afis{width:34%}.cep{width:24%}}
+@media(prefers-reduced-motion:reduce){.on .sohb .b,.on .bild,.on .uc{animation:none}.cep u,.a2 svg{opacity:1}.kutu span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marka" href="#indir"><img src="../ikon.png" alt="" width="32" height="32">7x</a>
+  <nav><a href="#yapar">Qué hace</a><a href="#karakterler">Personajes</a><a href="#telefon">Móvil</a><a href="#sorular">Preguntas</a></nav>
+  <details class="dil"><summary aria-label="Idioma"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg><span>Español</span></summary><div><a href="../" data-k="tr" lang="tr" hreflang="tr"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.300" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m15.300 10 4.100-1.350-2.550 3.500V7.850l2.550 3.500z"/></svg>Türkçe</a><a href="../en/" data-k="en" lang="en" hreflang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.600" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.600" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>English</a><a href="../de/" data-k="de" lang="de" hreflang="de"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.700h30v6.700H0z"/><path fill="#ffce00" d="M0 13.300h30V20H0z"/></svg>Deutsch</a><a href="../fr/" data-k="fr" lang="fr" hreflang="fr"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0055a4" d="M0 0h10v20H0z"/><path fill="#ef4135" d="M20 0h10v20H20z"/></svg>Français</a><a href="../es/" data-k="es" lang="es" hreflang="es" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg>Español</a><a href="../ja/" data-k="ja" lang="ja" hreflang="ja"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>日本語</a></div></details>
+</header>
+<div class="sar">
+<main>
+<div class="kahraman" id="indir">
+  <div>
+    <span class="ust">Asistente de voz para Windows</span>
+    <h1>Habla con tu<br><span>ordenador.</span></h1>
+    <p class="alt">Tú lo dices, 7x lo hace. El personaje que elijas vive en tu escritorio y se fija en ti.</p>
+    <div class="dugmeler">
+      <a class="indir" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x-Kurulum.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Descargar para Windows<small>Windows 10 / 11</small></span></a>
+      <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Descargar para Android<small>control desde el móvil (APK)</small></span></a>
+    </div>
+    <span class="sozle">Al descargar aceptas el <a href="#sorumluluk">descargo de responsabilidad</a>.</span>
+  </div>
+  <div>
+    <div class="sivi"><img class="sim-yedek" src="../img/simbiyot.webp" width="720" height="468" loading="lazy" decoding="async" alt="Personaje Tinta: criatura líquida negra y brillante de ojos azules"></div>
+    <div class="komut" data-tun data-komut data-g="2.2" data-gm="1.3"><span class="dalga" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="komut">“Baja el volumen”</span></div>
+    <span class="ipucu fareli">Está vivo: acércate, acarícialo, lánzalo.</span><span class="ipucu dokunmali">Está vivo: tócalo y reacciona.</span>
+  </div>
+</div>
+
+<section id="yapar">
+  <h2>¿Qué quieres? Solo dilo.</h2>
+  <p class="giris">Elige una y mira qué pasa.</p>
+  <div class="iste">
+    <div class="soz" role="group" aria-label="Qué hace"><button type="button" aria-pressed="false">Abre el primer chat, escribe ya voy, envía</button><button type="button" aria-pressed="false">Recuérdame el té en 10 minutos</button><button type="button" aria-pressed="false">Baja el volumen</button><button type="button" aria-pressed="false">Recomiéndame una película</button><button type="button" aria-pressed="false">Envía esto a mi móvil</button></div>
+    <div class="masa" id="masa">
+      <div class="sh" data-s="0"><div class="pn sohb"><header><i></i><b></b></header><p class="o">¿Dónde estás?</p><p class="b">Ya voy</p><div class="kutu"><span>Ya voy</span><em></em></div></div></div>
+      <div class="sh" data-s="1"><svg class="saat" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="d" cx="60" cy="60" r="52" pathLength="100"/><text x="60" y="68">10:00</text></svg><div class="bild"><img src="../ikon.png" alt="" width="36" height="36"><b>Tu té está listo</b></div></div>
+      <div class="sh" data-s="2"><div class="ses"><b style="--i:0"></b><b style="--i:5"></b><b style="--i:1"></b><b style="--i:6"></b><b style="--i:2"></b><b style="--i:7"></b><b style="--i:3"></b><b style="--i:8"></b><b style="--i:4"></b><b style="--i:0"></b><b style="--i:5"></b></div><div class="kay"><i></i></div></div>
+      <div class="sh" data-s="3"><div class="afis a1"></div><div class="afis a3"></div><div class="afis a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.500z" fill="#fff"/></svg></div></div>
+      <div class="sh" data-s="4"><div class="pn sayfa"><header><i></i><b></b></header><u></u><u></u><u></u></div><div class="cep"><u></u></div><div class="uc"><u></u><u></u></div></div>
+      <p class="cevap" aria-live="polite"><img src="../ikon.png" alt="" width="26" height="26"><span></span></p>
+    </div>
+  </div>
+  <p class="dipnot">Abrir apps, cerrar pestañas, pausar vídeos, pantalla completa… Lo habitual se hace al instante.</p>
+</section>
+
+<section id="karakterler">
+  <h2>Ocho personajes. ¿Cuál es el tuyo?</h2>
+  <p class="giris">Cada uno tiene su casa, sus ventanas, su voz y su carácter.</p>
+  <div class="film" id="film" role="tabpanel" aria-label="La casa del personaje, su ventana y su barra de tareas"><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video><button type="button" class="dur" aria-pressed="false">Pausa</button></div>
+  <div class="secim" role="tablist" aria-label="Personajes"><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="tiftik" style="--b:#c99355">Pelusa</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="kor" style="--b:#d9541a">Ascua</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="turna" style="--b:#147f8a">Grulla</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="ada" style="--b:#3d4f9e">Tinta</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="ciy" style="--b:#1684be">Rocío</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="jole" style="--b:#8b3fd0">Gelatina</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="cakil" style="--b:#6f8a4c">Guijarro</button><button type="button" role="tab" aria-selected="false" aria-controls="film" data-k="civa" style="--b:#8a94a8">Mercurio</button></div>
+  <div class="iki">
+    <div class="huy"><article data-k="tiftik" class="on"><h3>Pelusa</h3><p>Tímido y dormilón. Juega con ovillos y duerme la siesta.</p></article><article data-k="kor"><h3>Ascua</h3><p>Impetuoso. El viento lo apaga un poco y luego se aviva.</p></article><article data-k="turna"><h3>Grulla</h3><p>Elegante. Aletea, se despliega en papel y vuelve a plegarse.</p></article><article data-k="ada"><h3>Tinta</h3><p>Curioso y travieso. Se asoma por los bordes y deja rastro.</p></article><article data-k="ciy"><h3>Rocío</h3><p>Tranquilo. Un puñado de agua: flota, se divide y vuelve a unirse.</p></article><article data-k="jole"><h3>Gelatina</h3><p>Alegre y blandita. No para quieta cuando suena música.</p></article><article data-k="cakil"><h3>Guijarro</h3><p>Sereno. Tres piedras, algo de musgo y mucha paciencia.</p></article><article data-k="civa"><h3>Mercurio</h3><p>Sereno. Se dispersa al acercar el cursor y luego se reúne.</p></article></div>
+    <div class="simkart"><h3>Pruébalo en vivo</h3><p>Esto no es un vídeo. Acércate, acarícialo, lánzalo.</p>
+      <div class="sahne"><div class="tunek" data-tun data-g="1.5" data-gm="1.15" data-on="60"><span class="renk"><button type="button" data-renk="siyah" aria-pressed="true">Tinta</button><button type="button" data-renk="mor" aria-pressed="false">Gelatina</button></span><span class="renk oyunlar"><button type="button" data-oyun="dans" aria-pressed="false">Baila</button><button type="button" data-oyun="zipla" aria-pressed="false">Salta</button></span></div></div></div>
+  </div>
+</section>
+
+<section id="telefon" class="tel">
+  <canvas id="dalga" aria-hidden="true"></canvas>
+  <div class="ikili">
+    <div class="telvid"><span class="cerceve"><video id="telv" muted loop playsinline preload="none" poster="../vid/telefon_es.webp" data-src="../vid/telefon_es.mp4" width="840" height="1818" aria-label="La app móvil de 7x"></video></span></div>
+    <div>
+      <h2>Tu ordenador en el bolsillo</h2>
+      <p class="giris">Un mando de cristal líquido. Díselo al móvil y el ordenador lo hace.</p>
+      <div class="camlar"><div><h3>Habla</h3><p>Órdenes de voz desde el móvil</p></div><div><h3>Mira tu pantalla</h3><p>Imagen en vivo y touchpad</p></div><div><h3>Un toque</h3><p>Volumen, medios, bloqueo</p></div><div><h3>Envía</h3><p>Páginas y archivos</p></div></div>
+      <a class="android" href="https://github.com/o1devo/7x-surumler/releases/latest/download/7x.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10.5 18.5h3"/></svg><span>Descargar para Android</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="sorular">
+  <h2>Bueno saberlo</h2>
+  <details><summary>¿Y si Windows dice que «protegió su PC»?</summary><p>El instalador aún no está firmado, así que puede aparecer un aviso. Si lo descargaste de esta página: «Más información» y «Ejecutar de todas formas».</p></details>
+  <details><summary>¿Cómo instalo la app del móvil?</summary><p>Instala primero 7x en el ordenador; la app no funciona sola. Descarga y abre el APK permitiendo «apps desconocidas» en tu navegador. Luego pulsa Móvil en 7x y escanea el código QR. No está en Play Store; descárgala solo aquí.</p></details>
+  <details><summary>¿Qué se envía a Internet?</summary><p>Con la escucha activa, tu voz va a Google para convertirse en texto; la voz de 7x se genera en tu ordenador. Tu número de dispositivo y versión se envían para el control de acceso. Los datos de uso y errores, solo si lo permites. Todo en el <a href="#aydinlatma">aviso de privacidad</a>.</p></details>
+  <details><summary>¿Puedo recuperar el aspecto de Windows?</summary><p>Sí. El tema se pone y se quita con un clic, y un Windows oscuro sigue oscuro. Las actualizaciones tampoco se instalan sin tu permiso.</p></details>
+</section>
+</main>
+<footer>
+  <div class="alt-sat"><span>© 2026 7x</span><span>Soporte: <a href="mailto:7xasistansupport@gmail.com">7xasistansupport@gmail.com</a></span></div>
+  <details class="beyan" id="sorumluluk"><summary>Descargo de responsabilidad</summary><div class="metin"><ul><li><b>Se ofrece tal cual.</b> No se garantiza que 7x funcione sin interrupciones, sin errores o igual en todos los ordenadores.</li><li><b>Actúa en tu nombre.</b> Cuando se lo ordenas, 7x abre y cierra aplicaciones, escribe texto y envía archivos. Puede entender mal una orden; en las tareas importantes, comprueba el resultado y haz copia de seguridad de tus archivos.</li><li><b>Seguridad.</b> Ciframos las conexiones y verificamos las actualizaciones con firma; aun así, ningún software es completamente seguro. En la medida en que la ley lo permita, no somos responsables de los daños derivados del acceso no autorizado (intrusión, hackeo) a tu ordenador, teléfono, cuentas o red, de programas maliciosos, ni de la pérdida o el robo de datos.</li><li><b>Tu parte.</b> Descarga 7x solo desde su página oficial, mantén tu Windows actualizado, no compartas con nadie el código de vinculación del teléfono y no dejes tu ordenador abierto a otras personas.</li><li><b>La IA puede equivocarse.</b> Las respuestas y sugerencias pueden ser erróneas; en temas de salud, legales y de dinero, que 7x no sea tu única fuente.</li><li><b>Servicios de otras empresas.</b> YouTube, Google, Steam, Epic Games, WhatsApp y similares se rigen por sus propias normas; 7x no está vinculado a estas empresas. Las ofertas, los precios y los contenidos pueden cambiar.</li><li><b>El uso es cosa tuya.</b> No uses 7x para actividades contrarias a la ley, ni sin permiso en el dispositivo o los datos de otra persona; las consecuencias que se deriven recaen en quien lo usa.</li><li><b>Tus derechos legales quedan a salvo.</b> Este texto no limita la responsabilidad en casos de dolo y culpa grave, ni tus derechos irrenunciables derivados de la legislación de consumo y de datos personales.</li></ul><p>Si ves algo sospechoso: 7xasistansupport@gmail.com · Última actualización: 22 de diciembre de 2026</p></div></details>
+  <details class="beyan" id="aydinlatma"><summary>Aviso de privacidad</summary><div class="metin"><ul><li><b>¿Quién es el responsable de los datos?</b> 7x. Para todo lo relacionado con tus datos: 7xasistansupport@gmail.com</li><li><b>Se envía siempre</b> Al abrirse 7x, y cada media hora mientras está abierto, se envían tu número de dispositivo, tu versión de 7x y tu versión de Windows. El fin es el control de acceso. El número de dispositivo se deriva de tu ordenador y no se puede revertir.</li><li><b>Se envía si lo permites</b> El tiempo que 7x ha estado abierto, el número de comandos, si conectas el teléfono con la aplicación o el navegador, el tipo de error y su lugar en el código; cada diez minutos mientras 7x está abierto y al cerrarse. El fin es encontrar y corregir errores y entender cómo se usa 7x. Puedes retirar tu permiso cuando quieras en Ajustes &gt; Avanzado.</li><li><b>Si lo permitiste para las órdenes que no pudo hacer</b> Si 7x no puede hacer una orden, se envían esa frase y el nombre de la aplicación abierta en ese momento. Se eliminan los números largos y los correos.</li><li><b>Lo que escribes en Mensajes</b> El texto que escribes nos llega con tu número de dispositivo y tu versión de 7x. Durante la hora siguiente, 7x comprueba cada dos minutos si hay respuesta. El fin es responderte.</li><li><b>No se nos envía</b> Aparte de las frases que permitiste y los mensajes que escribes: lo que dices, tu pantalla, tus archivos y tu nombre.</li><li><b>¿Cómo se recogen y con qué base?</b> De forma automática, por internet, a través de la app 7x. Base legal: nuestro interés legítimo para los datos de dispositivo y versión (KVKK 5/2-f), la prestación del servicio para tus mensajes (5/2-c) y tu consentimiento explícito para los datos de uso, errores y comandos (5/1).</li><li><b>¿Quién los recibe y dónde se guardan?</b> Guardamos tus datos en servidores de nuestro proveedor Cloudflare, fuera de Turquía. No los compartimos con nadie para publicidad ni venta. No guardamos tu dirección IP.</li><li><b>¿Cuánto tiempo se guardan?</b> Los comandos no realizados se borran a los 90 días, el resumen de uso y los errores a los 180, las conversaciones 180 días después del último mensaje y tu número de dispositivo 365 días después de tu último uso de 7x. El número de un dispositivo bloqueado permanece mientras siga bloqueado.</li><li><b>Otros servicios en el extranjero</b> Con la escucha activada, lo que oye se envía a Google como audio para convertirlo en texto. Si conectas tu móvil, la conexión puede pasar por Cloudflare. Si activas la IA en la nube, tu comando y una captura de pantalla van al servicio que elijas. En actualizaciones, descargas, búsquedas y sugerencias, sitios como GitHub, YouTube y Steam ven tu solicitud.</li><li><b>Tus derechos (KVKK art. 11, ley turca de protección de datos)</b> Puedes saber si se tratan tus datos, para qué se usan y a quién se han transmitido; pedir que se corrijan o borren y que se avise a los destinatarios; oponerte a un resultado en tu contra derivado de un análisis automático; y reclamar una indemnización por daños. Escribe a 7xasistansupport@gmail.com con tu número de dispositivo; respondemos gratis en 30 días como máximo. Si la respuesta no basta, puedes reclamar ante la Junta turca de Protección de Datos Personales.</li></ul><p>Última actualización: 30 de diciembre de 2026</p></div></details>
+  <details class="beyan" id="riza"><summary>Consentimiento explícito</summary><div class="metin"><ul><li><b>¿Qué estás autorizando?</b> Hay dos permisos separados; eliges los que quieras. Uso y errores: cuánto tiempo estuvo abierto 7x, número de comandos, cómo conectaste tu móvil, el tipo de error y su lugar en el código. Comando no realizado: la frase que dijiste y el nombre de la app abierta en ese momento.</li><li><b>¿Para qué?</b> Solo para corregir errores de 7x y completar lo que le falta.</li><li><b>¿Adónde van?</b> A servidores de Cloudflare en el extranjero. Allí se aplican las normas de otro país; tus datos pueden estar menos protegidos que en Turquía y puede ser más difícil ejercer tus derechos.</li><li><b>¿Es obligatorio?</b> No. 7x funciona igual aunque no lo permitas.</li><li><b>Si cambias de opinión</b> Desactívalo cuando quieras en Ajustes &gt; Avanzado; el envío se detiene al instante. Para borrar lo ya enviado, escribe a 7xasistansupport@gmail.com.</li><li><b>Tu consentimiento</b> Al leer el aviso de privacidad y activar un permiso, das tu consentimiento explícito para que esos datos se traten con el fin indicado aquí y se transfieran al extranjero.</li></ul><p>Última actualización: 30 de diciembre de 2026</p></div></details>
+</footer>
+</div>
+<script>window.KOK="../";window.KOMUTLAR=["Baja el volumen", "Recomiéndame una película", "Envía esto a mi móvil", "Recuérdame el té en 10 minutos"];window.CEVAP=["Escrito. ¿Lo envío?", "Vale, te aviso en 10 minutos.", "Bajado.", "Elegí esta para esta noche. ¿La abro?", "Enviado. Ya está abierto en tu móvil."];window.DUR=["Pausa","Reproducir"];</script>
+<script src="../simbiyot.js" defer></script>
+<script>(function(){
+  var S=function(q,k){return (k||document).querySelector(q);},H=function(q,k){return [].slice.call((k||document).querySelectorAll(q));};
+  var ac=function(){var d=/^#(sorumluluk|aydinlatma|riza)$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(d){d.open=true;d.scrollIntoView({block:"start"});}};
+  addEventListener("hashchange",ac);ac();
+  var az=matchMedia("(prefers-reduced-motion: reduce)").matches,IO="IntersectionObserver" in window,R=window.KOK||"";
+  var gorun=function(e,f,m){if(IO)new IntersectionObserver(function(l){f(l[l.length-1].isIntersecting);},{rootMargin:m||"0px",threshold:.05}).observe(e);else f(true);};
+  var oyna=function(v){if(!v.src&&v.dataset.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});};
+  // dil: secim hatirlanir, disari tiklayinca kapanir
+  var dl=S(".dil");H("a",dl).forEach(function(a){a.addEventListener("click",function(){try{localStorage.dil7x=a.dataset.k;}catch(e){}a.hash=location.hash;});});
+  document.addEventListener("click",function(e){if(!dl.contains(e.target))dl.open=false;});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dl.open){dl.open=false;S("summary",dl).focus();}});
+
+  // ne istersin: secilen cumle masada canlanir, kimse dokunmazsa sirayla gecer
+  var B=H(".soz button"),M=H(".sh"),C=S(".cevap span"),SN=5600,si=-1,gor=false,elle=az,bas=0;
+  function goster(n){si=(n+B.length)%B.length;bas=performance.now();B.forEach(function(b,i){b.setAttribute("aria-pressed",i===si);b.style.setProperty("--p",i===si&&elle?1:0);});
+    M.forEach(function(e){e.classList.remove("on");});void M[si].offsetWidth;M[si].classList.add("on");C.textContent=CEVAP[si];}
+  B.forEach(function(b,i){b.addEventListener("click",function(){elle=true;goster(i);});});
+  function sira(t){if(!gor)return;if(!elle){var p=(t-bas)/SN;if(p>=1)goster(si+1);else if(p>0)B[si].style.setProperty("--p",p.toFixed(3));}requestAnimationFrame(sira);}
+  goster(0);gorun(S("#masa"),function(x){var y=x&&!gor;gor=x;if(y){goster(si);requestAnimationFrame(sira);}});
+
+  // karakterler: tek buyuk film, gorunmezken durur
+  var P=S("#film"),D=H(".secim button"),F=H("video",P),dur=S(".dur"),su=0,ust=0,fg=false,kap=az,kk=matchMedia("(max-width:760px)").matches?"_k":"";
+  function sec(n,odak){su=(n+D.length)%D.length;var b=D[su],k=b.dataset.k,o=F[ust],y=F[ust^=1];
+    D.forEach(function(e,i){e.setAttribute("aria-selected",i===su);e.tabIndex=i===su?0:-1;});if(odak)b.focus({preventScroll:true});
+    var r=b.parentNode;if(r.scrollWidth>r.clientWidth)r.scrollTo({left:b.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:az?"auto":"smooth"});
+    H(".huy article").forEach(function(e){e.classList.toggle("on",e.dataset.k===k);});
+    P.style.backgroundImage="url("+R+"vid/"+k+".webp)";y.poster=R+"vid/"+k+".webp";y.src=R+"vid/"+k+kk+".mp4";y.classList.add("on");o.classList.remove("on");setTimeout(function(){if(F[ust]!==o)o.pause();},650);if(fg&&!kap)oyna(y);}
+  F.forEach(function(v){v.addEventListener("click",function(){sec(su+1);});});
+  D.forEach(function(b,i){b.addEventListener("click",function(){sec(i);});b.addEventListener("keydown",function(e){var y={ArrowRight:1,ArrowLeft:-1}[e.key];if(y){e.preventDefault();sec(su+y,true);}});});
+  function yaz(){dur.setAttribute("aria-pressed",kap);dur.textContent=DUR[kap?1:0];}
+  dur.addEventListener("click",function(){kap=!kap;yaz();kap?F[ust].pause():oyna(F[ust]);});yaz();
+  P.style.backgroundImage="url("+R+"vid/"+D[0].dataset.k+".webp)";var ilk=true;
+  gorun(P,function(x){fg=x;if(x&&ilk){ilk=false;sec(0);}else if(!kap)x?oyna(F[ust]):F[ust].pause();},"200px");
+
+  // telefon: arkada akan cam, video gorununce oynar
+  var T=S(".tel"),tv=S("#telv"),cv=S("#dalga"),tgor=false,cer=S(".telvid .cerceve"),ciz=null;
+  if(az){tv.controls=true;tv.src=tv.dataset.src;}
+  gorun(T,function(x){tgor=x;if(!az)x?oyna(tv):tv.pause();if(x&&ciz===null)ciz=kur();if(x&&ciz)requestAnimationFrame(ciz);},"80px");
+  function kur(){
+    var gl;try{gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});}catch(e){}if(!gl)return false;
+    var sh=function(t,k){var o=gl.createShader(t);gl.shaderSource(o,k);gl.compileShader(o);return o;},p=gl.createProgram();
+    gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,["#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif","uniform vec2 R;uniform float T;",
+      "float h(vec2 p){vec2 q=vec2(p.x*.8+p.y*.6,-p.x*.6+p.y*.8);q.x+=.38*sin(q.y*1.25+T*.30)+.16*sin(q.y*2.9-T*.21);float f=sin(q.x*3.1+T*.42);f+=.5*sin(q.x*5.4+q.y*.9-T*.31);f+=.22*sin(q.x*9.3-q.y*1.6+T*.47);return f/1.72;}",
+      "void main(){float A=R.x/R.y;vec2 u=gl_FragCoord.xy/R.y;vec2 p=u*2.6;float e=.008;float a=h(p),bx=h(p+vec2(e,0.)),by=h(p+vec2(0.,e));vec3 n=normalize(vec3((a-bx)/e*.42,(a-by)/e*.42,1.));vec3 L=normalize(vec3(-.5,.6,.55));",
+      "float df=max(dot(n,L),0.);float sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),22.);float g=clamp(u.x/A*.75+(1.-u.y)*.25,0.,1.);vec3 b=mix(vec3(.42,.14,.95),vec3(.05,.66,.9),smoothstep(.15,.95,g));b=mix(b,vec3(.95,.24,.55),smoothstep(.45,1.,1.-u.y)*.4);",
+      "vec3 c=b*(.04+1.05*pow(df,1.7))+vec3(1.,.92,1.)*sp*.5+b*pow(df,10.)*.5;for(int i=0;i<3;i++){float fi=float(i);float yy=.30+fi*.21+.09*sin(u.x*(1.6+fi*.5)+T*(.23+fi*.07)+fi*2.)+.05*sin(u.x*3.7-T*.31+fi);float dd=abs(u.y-yy);vec3 t=i==0?vec3(1.,.62,.32):i==1?vec3(1.,.42,.55):vec3(.35,.85,1.);c+=t*(exp(-pow(dd/.0026,2.))*.9+exp(-dd/.022)*.2)*(.55+.45*sin(u.x*2.3-T*.6+fi*1.7));}gl_FragColor=vec4(c,1.);}"].join("\n")));
+    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(p,"p");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    var uR=gl.getUniformLocation(p,"R"),uT=gl.getUniformLocation(p,"T"),son=-99;
+    return function f(t){
+      if(!tgor||document.hidden){return;}
+      if(!az)requestAnimationFrame(f);if(t-son<32)return;son=t;
+      var w=Math.round(Math.min(innerWidth,1600)*.5),h=Math.round(w*T.offsetHeight/innerWidth);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+      gl.uniform2f(uR,w,h);gl.uniform1f(uT,az?4:t/1000%628.3);gl.drawArrays(gl.TRIANGLES,0,3);
+      if(!az){var r=T.getBoundingClientRect(),k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));cer.style.setProperty("--ry",(k*-13).toFixed(2)+"deg");cer.style.setProperty("--ty",(k*46).toFixed(1)+"px");}
+    };
+  }
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&tgor&&ciz)requestAnimationFrame(ciz);});
+})();
+</script>
+</body>
+</html>
